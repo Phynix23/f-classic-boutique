@@ -121,17 +121,62 @@
             transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
         }
         
-        /* Image zoom */
+        /* Image zoom - enhanced for responsiveness */
         .img-zoom {
             overflow: hidden;
+            position: relative;
         }
         
         .img-zoom img {
             transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
         
         .img-zoom:hover img {
             transform: scale(1.15);
+        }
+        
+        /* ✅ NEW: Responsive image container helper */
+        .responsive-img-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 125%; /* 4:5 aspect ratio for elegant product cards */
+            overflow: hidden;
+        }
+        
+        .responsive-img-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Ensure all product card images are perfectly responsive */
+        .product-card-3d .img-zone {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+        }
+        
+        .product-card-3d .img-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Hero background responsive fix */
+        #heroBg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         
         /* Shimmer loading */
@@ -352,6 +397,13 @@
         /* ✅ Modal text */
         #quickViewContent, #searchModal {
             color: #f0f0f0;
+        }
+        
+        /* Responsive product image fix for all screen sizes */
+        @media (max-width: 640px) {
+            .product-card-3d .img-zone {
+                aspect-ratio: 1 / 1;
+            }
         }
     </style>
 </head>
@@ -722,23 +774,37 @@
 
 <script>
     // ========== PRODUCT DATABASE ==========
-    const products = [
-        { id: 1, name: "The Rirkin Heritage Bag", category: "bags", price: 1290, originalPrice: 1890, rating: 4.8, reviews: 124, stock: 15, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&h=600&fit=crop", badge: "Limited", brand: "Chanel", isNew: true },
-        { id: 2, name: "Odogwu Italian Loafers", category: "shoes", price: 890, originalPrice: 1200, rating: 4.9, reviews: 89, stock: 8, image: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500&h=600&fit=crop", badge: "Best Seller", brand: "Gucci", isNew: false },
-        { id: 3, name: "CasaBlanc Chronograph", category: "watches", price: 2450, originalPrice: 3200, rating: 4.7, reviews: 56, stock: 5, image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&h=600&fit=crop", badge: "Swiss Made", brand: "Rolex", isNew: true },
-        { id: 4, name: "Silk Blend Overshirt", category: "clothing", price: 550, originalPrice: 780, rating: 4.6, reviews: 42, stock: 25, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&h=600&fit=crop", badge: "Eco", brand: "Prada", isNew: false },
-        { id: 5, name: "Dior Oblique Tote", category: "bags", price: 1850, originalPrice: 2400, rating: 4.9, reviews: 203, stock: 3, image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&h=600&fit=crop", badge: "Exclusive", brand: "Dior", isNew: true },
-        { id: 6, name: "Luxury Runner Sneakers", category: "shoes", price: 720, originalPrice: 950, rating: 4.5, reviews: 67, stock: 12, image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=600&fit=crop", badge: "Limited", brand: "Balenciaga", isNew: true },
-        { id: 7, name: "Rose Gold Skeleton", category: "watches", price: 1890, originalPrice: 2600, rating: 4.8, reviews: 34, stock: 7, image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500&h=600&fit=crop", badge: "Limited Ed", brand: "Cartier", isNew: false },
-        { id: 8, name: "Cashmere Blend Hoodie", category: "clothing", price: 430, originalPrice: 620, rating: 4.7, reviews: 98, stock: 30, image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&h=600&fit=crop", badge: "Sale", brand: "Fendi", isNew: false },
-        { id: 9, name: "Quilted Crossbody", category: "bags", price: 990, originalPrice: 1350, rating: 4.6, reviews: 78, stock: 10, image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500&h=600&fit=crop", badge: "Vintage", brand: "YSL", isNew: false },
-        { id: 10, name: "Monogram Belt Boots", category: "shoes", price: 1120, originalPrice: 1550, rating: 4.8, reviews: 45, stock: 6, image: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=500&h=600&fit=crop", badge: "Handmade", brand: "Louis Vuitton", isNew: true },
-        { id: 11, name: "Diamond Dial Watch", category: "watches", price: 3200, originalPrice: 4500, rating: 5.0, reviews: 23, stock: 2, image: "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=500&h=600&fit=crop", badge: "Luxury", brand: "Patek Philippe", isNew: true },
-        { id: 12, name: "Velvet Blazer", category: "clothing", price: 890, originalPrice: 1200, rating: 4.7, reviews: 56, stock: 14, image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&h=600&fit=crop", badge: "Unisex", brand: "Armani", isNew: false },
-        { id: 13, name: "Leather Card Holder", category: "accessories", price: 290, originalPrice: 450, rating: 4.5, reviews: 112, stock: 50, image: "https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=500&h=600&fit=crop", badge: "Gift", brand: "Hermès", isNew: true },
-        { id: 14, name: "Shield Sunglasses", category: "accessories", price: 450, originalPrice: 650, rating: 4.6, reviews: 87, stock: 20, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&h=600&fit=crop", badge: "Trending", brand: "Dior", isNew: true },
-        { id: 15, name: "Silk Scarf", category: "accessories", price: 180, originalPrice: 280, rating: 4.4, reviews: 203, stock: 45, image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?w=500&h=600&fit=crop", badge: "Iconic", brand: "Hermès", isNew: false }
-    ];
+   const products = [
+    { id: 1, name: "The Rirkin Heritage Bag", category: "bags", price: 1290, originalPrice: 1890, rating: 4.8, reviews: 124, stock: 15, image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600&h=750&fit=crop", badge: "Limited", brand: "Chanel", isNew: true },
+
+    { id: 2, name: "Odogwu Italian Loafers", category: "shoes", price: 890, originalPrice: 1200, rating: 4.9, reviews: 89, stock: 8, image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&h=750&fit=crop", badge: "Best Seller", brand: "Gucci", isNew: false },
+
+    { id: 3, name: "CasaBlanc Chronograph", category: "watches", price: 2450, originalPrice: 3200, rating: 4.7, reviews: 56, stock: 5, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=750&fit=crop", badge: "Swiss Made", brand: "Rolex", isNew: true },
+
+    { id: 4, name: "Silk Blend Overshirt", category: "clothing", price: 550, originalPrice: 780, rating: 4.6, reviews: 42, stock: 25, image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=750&fit=crop", badge: "Eco", brand: "Prada", isNew: false },
+
+    { id: 5, name: "Dior Oblique Tote", category: "bags", price: 1850, originalPrice: 2400, rating: 4.9, reviews: 203, stock: 3, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600&h=750&fit=crop", badge: "Exclusive", brand: "Dior", isNew: true },
+
+    { id: 6, name: "Luxury Runner Sneakers", category: "shoes", price: 720, originalPrice: 950, rating: 4.5, reviews: 67, stock: 12, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=750&fit=crop", badge: "Limited", brand: "Balenciaga", isNew: true },
+
+    { id: 7, name: "Rose Gold Skeleton", category: "watches", price: 1890, originalPrice: 2600, rating: 4.8, reviews: 34, stock: 7, image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=600&h=750&fit=crop", badge: "Limited Ed", brand: "Cartier", isNew: false },
+
+    { id: 8, name: "Cashmere Blend Hoodie", category: "clothing", price: 430, originalPrice: 620, rating: 4.7, reviews: 98, stock: 30, image: "https://images.unsplash.com/photo-1602810319428-019690571b5b?w=600&h=750&fit=crop", badge: "Sale", brand: "Fendi", isNew: false },
+
+    { id: 9, name: "Quilted Crossbody", category: "bags", price: 990, originalPrice: 1350, rating: 4.6, reviews: 78, stock: 10, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=750&fit=crop", badge: "Vintage", brand: "YSL", isNew: false },
+
+    { id: 10, name: "Monogram Belt Boots", category: "shoes", price: 1120, originalPrice: 1550, rating: 4.8, reviews: 45, stock: 6, image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&h=750&fit=crop", badge: "Handmade", brand: "Louis Vuitton", isNew: true },
+
+    { id: 11, name: "Diamond Dial Watch", category: "watches", price: 3200, originalPrice: 4500, rating: 5.0, reviews: 23, stock: 2, image: "https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?w=600&h=750&fit=crop", badge: "Luxury", brand: "Patek Philippe", isNew: true },
+
+    { id: 12, name: "Velvet Blazer", category: "clothing", price: 890, originalPrice: 1200, rating: 4.7, reviews: 56, stock: 14, image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&h=750&fit=crop", badge: "Unisex", brand: "Armani", isNew: false },
+
+    { id: 13, name: "Leather Card Holder", category: "accessories", price: 290, originalPrice: 450, rating: 4.5, reviews: 112, stock: 50, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=750&fit=crop", badge: "Gift", brand: "Hermès", isNew: true },
+
+    { id: 14, name: "Shield Sunglasses", category: "accessories", price: 450, originalPrice: 650, rating: 4.6, reviews: 87, stock: 20, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&h=750&fit=crop", badge: "Trending", brand: "Dior", isNew: true },
+
+    { id: 15, name: "Silk Scarf", category: "accessories", price: 180, originalPrice: 280, rating: 4.4, reviews: 203, stock: 45, image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=750&fit=crop", badge: "Iconic", brand: "Hermès", isNew: false }
+];
     
     // ========== STATE MANAGEMENT ==========
     let cart = JSON.parse(localStorage.getItem('fclass_cart')) || [];
@@ -837,7 +903,6 @@
         if (index === -1) {
             wishlist.push(productId);
             showToast('❤️ Added to wishlist');
-            // Animate heart
             const wishlistIcon = document.getElementById('wishlistIcon');
             wishlistIcon.style.transform = 'scale(1.2)';
             setTimeout(() => wishlistIcon.style.transform = '', 300);
@@ -890,16 +955,16 @@
         
         grid.innerHTML = displayProducts.map((product, index) => `
             <div class="product-card-3d glass-card rounded-2xl overflow-hidden cursor-pointer group hover-lift" data-id="${product.id}" style="animation: fadeInUp 0.6s ease-out ${index * 0.05}s both;">
-                <div class="relative img-zoom h-80">
-                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
-                    <div class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full text-readable">${product.badge}</div>
+                <div class="relative img-zone" style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden;">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full text-readable z-10">${product.badge}</div>
                     <button class="wishlist-btn absolute top-3 right-3 bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center hover:bg-[#c6a27a] transition z-10" data-id="${product.id}">
                         <i class="fas fa-heart ${wishlist.includes(product.id) ? 'text-[#c6a27a]' : 'text-white'}"></i>
                     </button>
-                    ${product.originalPrice > product.price ? `<div class="absolute bottom-3 left-3 bg-[#c6a27a] text-black text-xs px-3 py-1 rounded-full font-semibold text-readable">-${Math.round((1 - product.price/product.originalPrice)*100)}%</div>` : ''}
-                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-                        <button class="quick-view-btn px-6 py-2 bg-white text-black rounded-full text-sm font-semibold hover:bg-[#c6a27a] transition text-readable" data-id="${product.id}">Quick View</button>
-                        <button class="add-to-cart-btn px-6 py-2 border border-white text-white rounded-full text-sm font-semibold hover:bg-white hover:text-black transition text-readable" data-id="${product.id}">Add to Cart</button>
+                    ${product.originalPrice > product.price ? `<div class="absolute bottom-3 left-3 bg-[#c6a27a] text-black text-xs px-3 py-1 rounded-full font-semibold z-10">-${Math.round((1 - product.price/product.originalPrice)*100)}%</div>` : ''}
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3 z-20">
+                        <button class="quick-view-btn px-6 py-2 bg-white text-black rounded-full text-sm font-semibold hover:bg-[#c6a27a] transition" data-id="${product.id}">Quick View</button>
+                        <button class="add-to-cart-btn px-6 py-2 border border-white text-white rounded-full text-sm font-semibold hover:bg-white hover:text-black transition" data-id="${product.id}">Add to Cart</button>
                     </div>
                 </div>
                 <div class="p-5">
@@ -922,7 +987,6 @@
             </div>
         `).join('');
         
-        // Attach event listeners
         document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -945,7 +1009,6 @@
             card.addEventListener('click', () => quickView(parseInt(card.dataset.id)));
         });
         
-        // GSAP stagger animation
         gsap.fromTo('.product-card-3d', 
             { opacity: 0, y: 50 },
             { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power2.out" }
@@ -960,8 +1023,8 @@
         
         content.innerHTML = `
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="img-zoom rounded-2xl overflow-hidden">
-                    <img src="${product.image}" alt="${product.name}" class="w-full object-cover">
+                <div class="img-zoom rounded-2xl overflow-hidden" style="aspect-ratio: 1 / 1;">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <div class="flex justify-between items-start">
@@ -1059,7 +1122,9 @@
         section.classList.remove('hidden');
         grid.innerHTML = recentlyViewed.map(p => `
             <div class="glass-card rounded-xl overflow-hidden cursor-pointer hover-lift" onclick="quickView(${p.id})">
-                <img src="${p.image}" class="w-full h-40 object-cover">
+                <div style="aspect-ratio: 1 / 1; overflow: hidden;">
+                    <img src="${p.image}" class="w-full h-full object-cover">
+                </div>
                 <div class="p-3">
                     <p class="text-xs text-[#c6a27a] text-readable">${p.brand}</p>
                     <p class="text-sm font-semibold truncate text-readable">${p.name}</p>
@@ -1087,7 +1152,9 @@
             subtotal += itemTotal;
             return `
                 <div class="flex gap-4 border-b border-white/10 pb-4">
-                    <img src="${item.image}" class="w-20 h-20 rounded-xl object-cover">
+                    <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+                        <img src="${item.image}" class="w-full h-full object-cover">
+                    </div>
                     <div class="flex-1">
                         <h4 class="font-semibold text-readable">${item.name}</h4>
                         <p class="text-[#c6a27a] text-sm text-readable">$${item.price}</p>
@@ -1124,7 +1191,9 @@
         
         container.innerHTML = wishlistProducts.map(product => `
             <div class="flex gap-4 border-b border-white/10 pb-4">
-                <img src="${product.image}" class="w-20 h-20 rounded-xl object-cover">
+                <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+                    <img src="${product.image}" class="w-full h-full object-cover">
+                </div>
                 <div class="flex-1">
                     <h4 class="font-semibold text-readable">${product.name}</h4>
                     <p class="text-[#c6a27a] font-bold text-readable">$${product.price}</p>
@@ -1137,10 +1206,8 @@
     
     // ========== ANIMATIONS ==========
     function initAnimations() {
-        // GSAP ScrollTrigger registration
         gsap.registerPlugin(ScrollTrigger);
         
-        // Hero animations
         const tl = gsap.timeline();
         tl.fromTo('.hero-badge', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" })
           .fromTo('.hero-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4")
@@ -1148,18 +1215,15 @@
           .fromTo('.hero-buttons', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4")
           .fromTo('.hero-stats', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4");
         
-        // Number counter animation
         animateNumber('stat1', 500, 2000);
         animateNumber('stat2', 24, 2000);
         animateNumber('stat3', 15, 2000);
         
-        // Category cards stagger
         gsap.fromTo('.category-card', 
             { opacity: 0, y: 50 },
             { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, scrollTrigger: { trigger: '.category-card', start: 'top 80%' } }
         );
         
-        // Parallax effect on hero image
         window.addEventListener('scroll', () => {
             const scrolled = window.pageYOffset;
             const heroBg = document.getElementById('heroBg');
@@ -1189,7 +1253,6 @@
         updateNumber();
     }
     
-    // Magnetic button effect
     function initMagneticButtons() {
         document.querySelectorAll('.magnetic').forEach(btn => {
             btn.addEventListener('mousemove', (e) => {
@@ -1204,7 +1267,6 @@
         });
     }
     
-    // Custom cursor
     function initCustomCursor() {
         const cursor = document.getElementById('customCursor');
         document.addEventListener('mousemove', (e) => {
@@ -1220,7 +1282,6 @@
     
     // ========== EVENT LISTENERS ==========
     function initEventListeners() {
-        // Cart sidebar
         document.getElementById('cartIconBtn').addEventListener('click', () => {
             document.getElementById('cartSidebar').style.transform = 'translateX(0)';
             updateCartUI();
@@ -1229,7 +1290,6 @@
             document.getElementById('cartSidebar').style.transform = 'translateX(100%)';
         });
         
-        // Wishlist sidebar
         document.getElementById('wishlistIcon').addEventListener('click', () => {
             document.getElementById('wishlistSidebar').style.transform = 'translateX(0)';
             updateWishlistUI();
@@ -1238,12 +1298,10 @@
             document.getElementById('wishlistSidebar').style.transform = 'translateX(100%)';
         });
         
-        // Hero shop button
         document.getElementById('heroShopBtn').addEventListener('click', () => {
             document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
         });
         
-        // Search modal
         document.getElementById('searchIcon').addEventListener('click', () => {
             document.getElementById('searchModal').classList.remove('hidden');
             document.getElementById('searchModal').classList.add('flex');
@@ -1261,7 +1319,9 @@
             } else {
                 resultsDiv.innerHTML = results.map(p => `
                     <div class="flex gap-3 p-3 glass-card rounded-xl cursor-pointer hover:bg-white/5" onclick="window.quickView(${p.id}); document.getElementById('searchModal').classList.add('hidden');">
-                        <img src="${p.image}" class="w-16 h-16 rounded-lg object-cover">
+                        <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+                            <img src="${p.image}" class="w-full h-full object-cover">
+                        </div>
                         <div>
                             <p class="font-semibold text-readable">${p.name}</p>
                             <p class="text-sm text-[#c6a27a] text-readable">${p.brand}</p>
@@ -1272,7 +1332,6 @@
             }
         });
         
-        // Category filters
         document.querySelectorAll('.category-card').forEach(card => {
             card.addEventListener('click', () => {
                 const cat = card.dataset.cat;
@@ -1292,7 +1351,6 @@
             });
         });
         
-        // Filter buttons
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
@@ -1307,13 +1365,11 @@
             });
         });
         
-        // Sort select
         document.getElementById('sortSelect').addEventListener('change', (e) => {
             currentSort = e.target.value;
             renderProducts();
         });
         
-        // Filter panel
         document.getElementById('filterToggle').addEventListener('click', () => {
             document.getElementById('filterPanel').classList.toggle('hidden');
         });
@@ -1380,7 +1436,6 @@
             }
         });
         
-        // Modal close
         document.getElementById('modalBackdrop')?.addEventListener('click', () => {
             document.getElementById('quickViewModal').classList.add('hidden');
             document.getElementById('quickViewModal').classList.remove('flex');
@@ -1391,7 +1446,6 @@
         });
     }
     
-    // Scroll progress bar
     window.addEventListener('scroll', () => {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -1406,14 +1460,12 @@
         }
     });
     
-    // Make functions global
     window.addToCart = addToCart;
     window.removeFromCart = removeFromCart;
     window.updateQuantity = updateQuantity;
     window.toggleWishlist = toggleWishlist;
     window.quickView = quickView;
     
-    // Initialize
     setTimeout(() => {
         document.getElementById('loadingOverlay').style.opacity = '0';
         setTimeout(() => {
@@ -1432,7 +1484,6 @@
     document.getElementById('wishlistBadge').innerText = wishlist.length;
     document.getElementById('wishlistBadge').classList.toggle('hidden', wishlist.length === 0);
     
-    // Add CSS animation
     const style = document.createElement('style');
     style.textContent = `
         @keyframes fadeInUp {
