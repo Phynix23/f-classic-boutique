@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>F·CLASS | Animated Luxury Boutique</title>
+    <title>First Class Unique | Where Fashion Meets Comfort — Lagos</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- GSAP for pro animations -->
+    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     
@@ -27,8 +27,8 @@
         
         body {
             font-family: 'Inter', sans-serif;
-            background: #050505;
-            color: #f0f0f0; /* ✅ Improved default text color */
+            background: #12100e;
+            color: #f5efe6;
             overflow-x: hidden;
         }
         
@@ -36,275 +36,115 @@
             font-family: 'Cormorant Garamond', serif;
         }
         
-        /* ✅ Enhanced text contrast utilities */
-        .text-gray-200 { color: #e5e5e5 !important; }
-        .text-gray-300 { color: #d4d4d4 !important; }
-        .text-gray-400 { color: #b0b0b0 !important; }
-        .text-gray-500 { color: #909090 !important; }
-        .text-gray-600 { color: #737373 !important; }
-        
-        /* ✅ Text shadow for text over images */
-        .text-over-image {
-            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        :root {
+            --gold: #c6a15b;
+            --gold-light: #dbbf7a;
+            --gold-dark: #a07e48;
+            --cream: #f5efe6;
+            --ebony: #12100e;
+            --stone: #cbc3b5;
         }
         
-        /* ✅ Readability helper class */
-        .text-readable {
-            color: #f5f5f5 !important;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        .text-gold { color: var(--gold); }
+        .bg-gold { background: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        .hover-bg-gold:hover { background: var(--gold); }
+        .hover-text-gold:hover { color: var(--gold); }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         
-        /* Custom cursor */
-        .custom-cursor {
-            width: 40px;
-            height: 40px;
-            border: 2px solid #c6a27a;
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            transition: all 0.1s ease;
-            transform: translate(-50%, -50%);
-            backdrop-filter: invert(1);
-            mix-blend-mode: difference;
-        }
-        
-        .custom-cursor.hover {
-            width: 60px;
-            height: 60px;
-            background: rgba(198, 162, 122, 0.2);
-            border-color: #e8c9a3;
-        }
-        
-        /* ✅ Improved Glassmorphism with better contrast */
         .glass {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(198, 161, 91, 0.2);
         }
         
         .glass-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%);
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.15);
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(198, 161, 91, 0.2);
+            transition: all 0.4s ease;
         }
         
-        /* Magnetic button */
-        .magnetic {
-            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        .glass-card:hover {
+            border-color: rgba(198, 161, 91, 0.5);
+            transform: translateY(-5px);
         }
         
-        /* Animated underline */
-        .animated-underline {
-            position: relative;
-        }
-        
-        .animated-underline::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background: linear-gradient(90deg, #c6a27a, #e8c9a3);
-            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        
-        .animated-underline:hover::after {
-            width: 100%;
-        }
-        
-        /* Product card 3D tilt */
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        
-        /* Image zoom - enhanced for responsiveness */
-        .img-zoom {
-            overflow: hidden;
-            position: relative;
-        }
-        
-        .img-zoom img {
-            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        
-        .img-zoom:hover img {
-            transform: scale(1.15);
-        }
-        
-        /* ✅ NEW: Responsive image container helper */
-        .responsive-img-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 125%; /* 4:5 aspect ratio for elegant product cards */
-            overflow: hidden;
-        }
-        
-        .responsive-img-container img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        
-        /* Ensure all product card images are perfectly responsive */
-        .product-card-3d .img-zone {
+        .product-img-zone {
             position: relative;
             width: 100%;
             aspect-ratio: 4 / 5;
             overflow: hidden;
         }
         
-        .product-card-3d .img-zone img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        
-        /* Hero background responsive fix */
-        #heroBg {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        /* Shimmer loading */
-        .shimmer {
-            background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-        }
-        
-        @keyframes shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-        
-        /* Progress bar */
         .progress-bar {
             position: fixed;
             top: 0;
             left: 0;
             width: 0%;
             height: 3px;
-            background: linear-gradient(90deg, #c6a27a, #e8c9a3, #c6a27a);
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
             z-index: 10000;
             transition: width 0.2s;
         }
         
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: #c6a27a; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #1a1714; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
         
-        /* Floating animation */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #12100e;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 10000;
+            transform: translateY(100px);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+            max-width: 400px;
+            margin: 0 auto;
         }
         
-        .float {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        /* Ripple effect */
-        .ripple {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .ripple::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-        
-        .ripple:active::after {
-            width: 300px;
-            height: 300px;
-        }
-        
-        /* Cart slide animation */
-        .cart-enter {
-            animation: slideInRight 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-        
-        @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
+        @media (min-width: 640px) {
+            .toast {
+                left: auto;
+                right: 30px;
+                bottom: 30px;
+                margin: 0;
             }
         }
         
-        /* Modal enter */
-        .modal-enter {
-            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        .toast.show {
+            transform: translateY(0);
         }
         
-        @keyframes modalPop {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-        
-        /* Gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #c6a27a 0%, #e8c9a3 50%, #c6a27a 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        
-        /* Number counter */
-        .counter {
-            font-feature-settings: "tnum";
-            font-variant-numeric: tabular-nums;
-        }
-        
-        /* Loading overlay */
         .loading-overlay {
             position: fixed;
             inset: 0;
-            background: #050505;
+            background: #12100e;
             z-index: 100000;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.8s, visibility 0.8s;
+            transition: opacity 0.8s;
         }
         
         .loader {
             width: 60px;
             height: 60px;
-            border: 3px solid rgba(198, 162, 122, 0.3);
-            border-top-color: #c6a27a;
+            border: 3px solid rgba(198, 161, 91, 0.3);
+            border-top-color: var(--gold);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -313,97 +153,108 @@
             to { transform: rotate(360deg); }
         }
         
-        /* Hover lift */
-        .hover-lift {
-            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        .location-badge {
+            background: rgba(198, 161, 91, 0.12);
+            border-left: 3px solid var(--gold);
         }
         
-        .hover-lift:hover {
-            transform: translateY(-8px);
+        @media (max-width: 640px) {
+            .product-img-zone { aspect-ratio: 1 / 1; }
         }
         
-        /* Toast notification */
-        .toast {
+        /* Modal styles */
+        .modal {
+            display: none;
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #c6a27a;
-            color: black;
-            padding: 12px 24px;
-            border-radius: 50px;
-            font-weight: 600;
-            z-index: 10000;
-            transform: translateX(400px);
-            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 20000;
+            align-items: center;
+            justify-content: center;
         }
         
-        .toast.show {
-            transform: translateX(0);
+        .modal.active {
+            display: flex;
         }
         
-        /* Parallax layers */
-        .parallax-layer {
-            transition: transform 0.1s ease-out;
+        .modal-content {
+            background: #1a1714;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 24px;
+            border: 1px solid var(--gold);
+            animation: modalPop 0.3s ease;
         }
         
-        /* ✅ Navigation text contrast */
-        #navbar a {
-            color: #f5f5f5;
-            transition: color 0.3s ease;
-        }
-        #navbar a:hover {
-            color: #c6a27a;
+        @keyframes modalPop {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
         
-        /* ✅ Footer link contrast */
-        footer a {
-            color: #d1d1d1;
-            transition: color 0.3s ease;
-        }
-        footer a:hover {
-            color: #c6a27a;
-        }
-        
-        /* ✅ Filter button text */
-        .filter-btn {
-            color: #f0f0f0;
+        .payment-option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(198,161,91,0.3);
             transition: all 0.3s ease;
         }
-        .filter-btn.bg-\[\#c6a27a\] {
-            color: #000 !important;
+        
+        .payment-option:hover {
+            background: rgba(198,161,91,0.15);
+            border-color: var(--gold);
+            transform: scale(1.02);
         }
         
-        /* ✅ Empty state messages */
-        #cartItemsContainer p,
-        #wishlistContainer p,
-        #globalSearchResults p {
-            color: #b0b0b0 !important;
+        .mobile-menu-btn {
+            display: none;
         }
         
-        /* ✅ Price and badge text */
-        .product-card-3d .text-gray-500 {
-            color: #a3a3a3 !important;
+        @media (max-width: 768px) {
+            .desktop-menu { display: none; }
+            .mobile-menu-btn { display: block; }
         }
         
-        /* ✅ Form inputs */
-        input, select {
-            color: #f0f0f0 !important;
-        }
-        input::placeholder {
-            color: #999 !important;
+        button, .category-card, .filter-btn, [onclick] {
+            cursor: pointer;
+            min-height: 44px;
         }
         
-        /* ✅ Modal text */
-        #quickViewContent, #searchModal {
-            color: #f0f0f0;
+        /* User dropdown */
+        .user-dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 8px;
+            width: 200px;
+            background: #1a1714;
+            border: 1px solid rgba(198, 161, 91, 0.3);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
         }
         
-        /* Responsive product image fix for all screen sizes */
-        @media (max-width: 640px) {
-            .product-card-3d .img-zone {
-                aspect-ratio: 1 / 1;
-            }
+        .user-dropdown.show {
+            display: block;
+        }
+        
+        .user-container {
+            position: relative;
+        }
+        
+        .user-container:hover .user-dropdown {
+            display: block;
+        }
+        
+        /* Payment input styling */
+        .payment-input {
+            letter-spacing: 0.5px;
+        }
+        .payment-input:focus {
+            outline: none;
+            border-color: var(--gold);
         }
     </style>
 </head>
@@ -413,1091 +264,768 @@
 <div id="loadingOverlay" class="loading-overlay">
     <div class="text-center">
         <div class="loader mx-auto mb-4"></div>
-        <p class="text-[#c6a27a] text-sm tracking-wider text-readable">CURATING LUXURY</p>
+        <p class="text-gold text-sm tracking-wider">FIRST CLASS UNIQUE</p>
+        <p class="text-xs text-stone mt-2">where fashion meets comfort</p>
     </div>
 </div>
 
 <!-- Progress Bar -->
 <div class="progress-bar" id="progressBar"></div>
 
-<!-- Custom Cursor -->
-<div class="custom-cursor" id="customCursor"></div>
-
-<!-- Toast Notification -->
+<!-- Toast -->
 <div id="toast" class="toast"></div>
 
 <!-- Navigation -->
-<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-ebony/80 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-4">
-            <div class="text-2xl md:text-3xl font-serif font-bold tracking-tight text-readable">
-                F·CLASS <span class="gradient-text">BOUTIQUE</span>
+        <div class="flex justify-between items-center py-3 md:py-4">
+            <div class="cursor-pointer" onclick="scrollToTop()">
+                <div class="text-xl md:text-2xl lg:text-3xl font-serif font-bold tracking-tight text-cream">
+                    FIRST CLASS <span class="gradient-text">UNIQUE</span>
+                </div>
+                <div class="text-[10px] md:text-xs tracking-wider text-gold mt-0.5">where fashion meets comfort</div>
             </div>
             
-            <div class="hidden md:flex space-x-10">
-                <a href="#" class="animated-underline text-sm uppercase tracking-wider">Home</a>
-                <a href="#" class="animated-underline text-sm uppercase tracking-wider">Shop</a>
-                <a href="#" class="animated-underline text-sm uppercase tracking-wider">Collections</a>
-                <a href="#" class="animated-underline text-sm uppercase tracking-wider">Editorial</a>
-                <a href="#" class="animated-underline text-sm uppercase tracking-wider">Concierge</a>
+            <div class="hidden md:flex space-x-6 lg:space-x-10 desktop-menu">
+                <a href="#" onclick="scrollToSection('hero'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Home</a>
+                <a href="#" onclick="scrollToSection('products'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Shop</a>
+                <a href="#" onclick="scrollToSection('products'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Collections</a>
+                <a href="#" onclick="showToast('✨ Unisex collection — pieces designed for everyone'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Unisex Edit</a>
+                <a href="#" onclick="showToast('📞 Our concierge is available 24/7. Call +234 800 123 4567'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Concierge</a>
             </div>
             
-            <div class="flex items-center space-x-5">
-                <i class="fas fa-search cursor-pointer hover:text-[#c6a27a] transition text-lg text-readable" id="searchIcon"></i>
+            <button class="mobile-menu-btn text-cream text-2xl" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="flex items-center space-x-4 sm:space-x-5">
+                <i class="fas fa-search cursor-pointer hover:text-gold transition text-base sm:text-lg text-cream" id="searchIcon"></i>
                 <div class="relative">
-                    <i class="fas fa-heart cursor-pointer hover:text-[#c6a27a] transition text-lg text-readable" id="wishlistIcon"></i>
-                    <span id="wishlistBadge" class="absolute -top-2 -right-3 bg-[#c6a27a] text-black text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold hidden">0</span>
+                    <i class="fas fa-heart cursor-pointer hover:text-gold transition text-base sm:text-lg text-cream" id="wishlistIcon"></i>
+                    <span id="wishlistBadge" class="absolute -top-2 -right-3 bg-gold text-ebony text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold hidden">0</span>
                 </div>
                 <div class="relative">
-                    <i class="fas fa-shopping-bag cursor-pointer hover:text-[#c6a27a] transition text-lg text-readable" id="cartIconBtn"></i>
-                    <span id="cartCountBadge" class="absolute -top-2 -right-3 bg-[#c6a27a] text-black text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold">0</span>
+                    <i class="fas fa-shopping-bag cursor-pointer hover:text-gold transition text-base sm:text-lg text-cream" id="cartIconBtn"></i>
+                    <span id="cartCountBadge" class="absolute -top-2 -right-3 bg-gold text-ebony text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold">0</span>
                 </div>
-                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-[#c6a27a] to-[#e8c9a3] flex items-center justify-center cursor-pointer hover:scale-110 transition">
-                    <i class="fas fa-user text-black text-sm"></i>
+                
+                <div class="relative user-container">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gold flex items-center justify-center cursor-pointer hover:scale-110 transition" id="userIconBtn">
+                        <i class="fas fa-user text-ebony text-xs sm:text-sm" id="userIcon"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div id="userInfo" class="px-4 py-2 border-b border-gold/20 text-xs text-cream bg-ebony/95 rounded-t-xl"></div>
+                        <button id="loginMenuBtn" onclick="openLoginModal()" class="w-full text-left px-4 py-2 text-sm text-cream hover:bg-gold/20 transition rounded-b-xl">Login / Register</button>
+                        <button id="logoutMenuBtn" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-cream hover:bg-gold/20 transition rounded-b-xl hidden">Logout</button>
+                    </div>
                 </div>
             </div>
+        </div>
+    </div>
+    
+    <div id="mobileMenu" class="hidden md:hidden bg-ebony/95 backdrop-blur-lg border-t border-gold/20">
+        <div class="flex flex-col p-4 space-y-3">
+            <a href="#" onclick="scrollToSection('hero'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Home</a>
+            <a href="#" onclick="scrollToSection('products'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Shop</a>
+            <a href="#" onclick="scrollToSection('products'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Collections</a>
+            <a href="#" onclick="showToast('✨ Unisex collection — pieces designed for everyone'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Unisex Edit</a>
+            <a href="#" onclick="showToast('📞 Concierge: +234 800 123 4567'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Concierge</a>
         </div>
     </div>
 </nav>
 
-<!-- Hero Section - Cinematic Parallax -->
-<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<!-- Hero Section -->
+<section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 z-0">
-        <!-- ✅ Lightened overlay for better text visibility -->
-        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/60 z-10"></div>
-        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&h=1080&fit=crop" id="heroBg" class="w-full h-full object-cover parallax-layer" style="transform: scale(1.1);">
+        <div class="absolute inset-0 bg-gradient-to-b from-ebony/70 via-ebony/50 to-ebony/80 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&h=1080&fit=crop" class="w-full h-full object-cover" style="transform: scale(1.05);">
     </div>
     
     <div class="relative z-20 text-center px-4 max-w-5xl mx-auto">
-        <div class="hero-badge inline-block glass px-6 py-2 rounded-full text-sm tracking-wider mb-6 text-readable text-over-image">
-            <i class="fas fa-gem mr-2 text-[#c6a27a]"></i> FALL/WINTER 2026 COUTURE
+        <div class="inline-block glass px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm tracking-wider mb-4 sm:mb-6 text-cream">
+            <i class="fas fa-crown mr-2 text-gold"></i> UNISEX LUXURY — LAGOS, NIGERIA
         </div>
-        <h1 class="hero-title font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 text-readable text-over-image">
-            Where <span class="gradient-text">Luxury</span><br>
-            Finds Its Voice
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-3 sm:mb-4 text-cream">
+            First Class <span class="gradient-text">Unique</span>
         </h1>
-        <!-- ✅ Improved hero description contrast -->
-        <p class="hero-desc text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto text-over-image">
-            Discover the pinnacle of unisex sophistication. Dubai to Paris, curated for the discerning.
+        <p class="text-xl sm:text-2xl md:text-3xl font-serif italic mb-4 sm:mb-6 text-gold">where fashion meets comfort</p>
+        <p class="text-base sm:text-lg md:text-xl text-stone mb-8 sm:mb-10 max-w-2xl mx-auto px-2">
+            Lagos' premier destination for sophisticated unisex style.
         </p>
-        <div class="hero-buttons flex gap-4 justify-center flex-wrap">
-            <button id="heroShopBtn" class="magnetic group relative px-10 py-4 bg-white text-black rounded-full font-semibold overflow-hidden transition-all hover:bg-[#c6a27a] hover:text-white">
-                <span class="relative z-10">Explore Collection</span>
-                <i class="fas fa-arrow-right ml-2 relative z-10"></i>
-                <div class="absolute inset-0 bg-[#c6a27a] transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
+            <button onclick="scrollToSection('products')" class="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 bg-gold text-ebony rounded-full font-semibold transition-all hover:bg-gold-light hover:scale-105">
+                Explore Collection <i class="fas fa-arrow-right ml-2"></i>
             </button>
-            <button class="magnetic px-10 py-4 border border-white/30 rounded-full font-semibold hover:bg-white/10 transition backdrop-blur-sm text-readable">
-                <i class="fas fa-play-circle mr-2"></i> Virtual Showroom
+            <button onclick="showLocation()" class="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 border border-gold/50 rounded-full font-semibold hover:bg-gold/10 transition text-cream">
+                <i class="fas fa-map-marker-alt mr-2 text-gold"></i> Victoria Island, Lagos
             </button>
         </div>
         
-        <div class="hero-stats flex justify-center gap-8 md:gap-16 mt-16">
-            <div>
-                <div class="text-2xl md:text-3xl font-bold text-[#c6a27a] counter" id="stat1">0</div>
-                <div class="text-xs uppercase tracking-wider text-gray-300">Luxury Pieces</div>
-            </div>
-            <div>
-                <div class="text-2xl md:text-3xl font-bold text-[#c6a27a] counter" id="stat2">0</div>
-                <div class="text-xs uppercase tracking-wider text-gray-300">24/7 Concierge</div>
-            </div>
-            <div>
-                <div class="text-2xl md:text-3xl font-bold text-[#c6a27a] counter" id="stat3">0</div>
-                <div class="text-xs uppercase tracking-wider text-gray-300">Designer Brands</div>
-            </div>
+        <div class="flex justify-center gap-6 sm:gap-8 md:gap-16 mt-12 sm:mt-16">
+            <div><div class="text-xl sm:text-2xl md:text-3xl font-bold text-gold" id="stat1">0</div><div class="text-[10px] sm:text-xs uppercase tracking-wider text-stone">Luxury Pieces</div></div>
+            <div><div class="text-xl sm:text-2xl md:text-3xl font-bold text-gold" id="stat2">0</div><div class="text-[10px] sm:text-xs uppercase tracking-wider text-stone">24/7 Concierge</div></div>
+            <div><div class="text-xl sm:text-2xl md:text-3xl font-bold text-gold" id="stat3">0</div><div class="text-[10px] sm:text-xs uppercase tracking-wider text-stone">Designer Brands</div></div>
         </div>
     </div>
     
-    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
-        <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-            <div class="w-1 h-2 bg-white/50 rounded-full mt-2 animate-ping"></div>
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20 cursor-pointer" onclick="scrollToSection('categories')">
+        <div class="w-6 h-10 border-2 border-gold/40 rounded-full flex justify-center">
+            <div class="w-1 h-2 bg-gold rounded-full mt-2 animate-ping"></div>
         </div>
     </div>
 </section>
 
 <!-- Category Showcase -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-30">
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <div class="category-card glass-card rounded-2xl p-5 text-center cursor-pointer group transition-all hover:bg-white/10 hover:-translate-y-2" data-cat="bags">
-            <i class="fas fa-shopping-bag text-3xl text-[#c6a27a] mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-sm text-readable">Bags</p>
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-30">
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="bags">
+            <i class="fas fa-shopping-bag text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
+            <p class="font-semibold text-xs sm:text-sm text-cream">Bags</p>
         </div>
-        <div class="category-card glass-card rounded-2xl p-5 text-center cursor-pointer group transition-all hover:bg-white/10 hover:-translate-y-2" data-cat="shoes">
-            <i class="fas fa-shoe-prints text-3xl text-[#c6a27a] mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-sm text-readable">Shoes</p>
+        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="shoes">
+            <i class="fas fa-shoe-prints text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
+            <p class="font-semibold text-xs sm:text-sm text-cream">Shoes</p>
         </div>
-        <div class="category-card glass-card rounded-2xl p-5 text-center cursor-pointer group transition-all hover:bg-white/10 hover:-translate-y-2" data-cat="watches">
-            <i class="fas fa-clock text-3xl text-[#c6a27a] mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-sm text-readable">Watches</p>
+        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="watches">
+            <i class="fas fa-clock text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
+            <p class="font-semibold text-xs sm:text-sm text-cream">Watches</p>
         </div>
-        <div class="category-card glass-card rounded-2xl p-5 text-center cursor-pointer group transition-all hover:bg-white/10 hover:-translate-y-2" data-cat="clothing">
-            <i class="fas fa-tshirt text-3xl text-[#c6a27a] mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-sm text-readable">Clothing</p>
+        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="clothing">
+            <i class="fas fa-tshirt text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
+            <p class="font-semibold text-xs sm:text-sm text-cream">Clothing</p>
         </div>
-        <div class="category-card glass-card rounded-2xl p-5 text-center cursor-pointer group transition-all hover:bg-white/10 hover:-translate-y-2" data-cat="accessories">
-            <i class="fas fa-gem text-3xl text-[#c6a27a] mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-sm text-readable">Accessories</p>
+        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="accessories">
+            <i class="fas fa-gem text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
+            <p class="font-semibold text-xs sm:text-sm text-cream">Accessories</p>
         </div>
     </div>
-</div>
+</section>
 
 <!-- Products Section -->
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="text-center mb-12">
-        <div class="inline-block glass px-4 py-1 rounded-full text-xs tracking-wider mb-4 text-readable">
-            <i class="fas fa-star-of-life text-[#c6a27a] mr-1"></i> CURATED FOR YOU
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+    <div class="text-center mb-8 sm:mb-12">
+        <div class="inline-block glass px-3 sm:px-4 py-1 rounded-full text-xs tracking-wider mb-3 sm:mb-4 text-cream">
+            <i class="fas fa-star-of-life text-gold mr-1"></i> UNISEX CURATION
         </div>
-        <h2 class="font-serif text-4xl md:text-5xl font-bold mb-3 text-readable">Editor's Selection</h2>
-        <p class="text-gray-400 max-w-xl mx-auto">The most coveted pieces, handpicked by our style directors</p>
-    </div>
-    
-    <!-- Filter Bar -->
-    <div class="flex flex-wrap justify-between items-center gap-4 mb-8 pb-4 border-b border-white/10">
-        <div class="flex flex-wrap gap-3">
-            <button class="filter-btn px-5 py-2 rounded-full text-sm bg-[#c6a27a] text-black transition-all hover:scale-105" data-filter="all">All</button>
-            <button class="filter-btn px-5 py-2 rounded-full text-sm bg-white/5 hover:bg-white/20 transition-all hover:scale-105" data-filter="bags">Bags</button>
-            <button class="filter-btn px-5 py-2 rounded-full text-sm bg-white/5 hover:bg-white/20 transition-all hover:scale-105" data-filter="shoes">Shoes</button>
-            <button class="filter-btn px-5 py-2 rounded-full text-sm bg-white/5 hover:bg-white/20 transition-all hover:scale-105" data-filter="watches">Watches</button>
-            <button class="filter-btn px-5 py-2 rounded-full text-sm bg-white/5 hover:bg-white/20 transition-all hover:scale-105" data-filter="clothing">Clothing</button>
-            <button class="filter-btn px-5 py-2 rounded-full text-sm bg-white/5 hover:bg-white/20 transition-all hover:scale-105" data-filter="accessories">Accessories</button>
-        </div>
-        <div class="flex gap-3">
-            <select id="sortSelect" class="bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#c6a27a] transition-all">
-                <option value="default">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
-            </select>
-            <button id="filterToggle" class="bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm hover:bg-white/10 transition-all hover:scale-105 text-readable">
-                <i class="fas fa-sliders-h mr-2"></i> Filters
-            </button>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-2 sm:mb-3 text-cream">Editor's Selection</h2>
+        <p class="text-stone text-sm sm:text-base max-w-xl mx-auto">Handpicked for the modern Lagos tastemaker</p>
+        <div class="location-badge inline-flex items-center gap-2 mt-4 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm cursor-pointer" onclick="showLocation()">
+            <i class="fas fa-map-pin text-gold"></i>
+            <span class="text-cream">📍 Flagship Boutique: Victoria Island, Lagos, Nigeria</span>
         </div>
     </div>
     
-    <!-- Advanced Filters Panel -->
-    <div id="filterPanel" class="glass-card rounded-2xl p-6 mb-8 hidden transition-all duration-500">
-        <div class="grid md:grid-cols-4 gap-6">
-            <div>
-                <label class="text-sm font-semibold mb-2 block text-readable">Price Range</label>
-                <input type="range" id="priceRange" min="0" max="5000" step="50" class="w-full">
-                <div class="flex justify-between mt-2 text-xs text-gray-400">
-                    <span>$0</span>
-                    <span>$<span id="priceValue">5000</span></span>
-                </div>
-            </div>
-            <div>
-                <label class="text-sm font-semibold mb-2 block text-readable">Rating</label>
-                <div class="space-y-2">
-                    <label class="flex items-center gap-2 text-sm text-readable"><input type="checkbox" value="4" class="rating-filter"> 4★ & Above</label>
-                    <label class="flex items-center gap-2 text-sm text-readable"><input type="checkbox" value="3" class="rating-filter"> 3★ & Above</label>
-                </div>
-            </div>
-            <div>
-                <label class="text-sm font-semibold mb-2 block text-readable">Availability</label>
-                <label class="flex items-center gap-2 text-sm text-readable"><input type="checkbox" id="inStockOnly"> In Stock Only</label>
-            </div>
-            <div>
-                <label class="text-sm font-semibold mb-2 block text-readable">Brands</label>
-                <select id="brandFilter" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm">
-                    <option value="all">All Brands</option>
-                    <option value="Chanel">Chanel</option>
-                    <option value="Gucci">Gucci</option>
-                    <option value="Dior">Dior</option>
-                    <option value="Louis Vuitton">Louis Vuitton</option>
-                    <option value="Hermès">Hermès</option>
-                </select>
-            </div>
+    <div class="flex flex-wrap justify-between items-center gap-3 sm:gap-4 mb-6 sm:mb-8 pb-4 border-b border-white/10">
+        <div class="flex flex-wrap gap-2 sm:gap-3">
+            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-gold text-ebony transition-all hover:scale-105" data-filter="all">All</button>
+            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="bags">Bags</button>
+            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="shoes">Shoes</button>
+            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="watches">Watches</button>
+            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="clothing">Clothing</button>
+            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="accessories">Accessories</button>
         </div>
-        <div class="flex justify-end mt-6">
-            <button id="applyFilters" class="px-6 py-2 bg-[#c6a27a] text-black rounded-full font-semibold hover:bg-[#d4b08c] transition-all hover:scale-105">Apply Filters</button>
-        </div>
+        <select id="sortSelect" class="bg-white/5 border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:border-gold transition-all text-cream">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
     </div>
     
-    <!-- Products Grid -->
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <div class="shimmer h-96 rounded-2xl"></div>
-        <div class="shimmer h-96 rounded-2xl"></div>
-        <div class="shimmer h-96 rounded-2xl"></div>
-        <div class="shimmer h-96 rounded-2xl"></div>
-    </div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
     
-    <div class="text-center mt-12">
-        <button id="loadMoreBtn" class="group relative px-8 py-3 border border-white/20 rounded-full hover:border-[#c6a27a] transition-all overflow-hidden hover:scale-105 text-readable">
-            <span class="relative z-10">Load More</span>
-            <div class="absolute inset-0 bg-[#c6a27a] transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+    <div class="text-center mt-8 sm:mt-12">
+        <button id="loadMoreBtn" class="px-6 sm:px-8 py-2.5 sm:py-3 border border-gold/40 rounded-full hover:border-gold transition-all hover:scale-105 text-cream text-sm sm:text-base">
+            Discover More <i class="fas fa-arrow-right ml-2"></i>
         </button>
     </div>
-</div>
-
-<!-- Recently Viewed -->
-<div id="recentlyViewedSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 hidden">
-    <div class="text-center mb-8">
-        <h3 class="font-serif text-2xl font-bold text-readable">Recently Viewed</h3>
-    </div>
-    <div id="recentlyViewedGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
-</div>
+</section>
 
 <!-- Newsletter -->
-<section class="relative py-24 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#1a1a1a] to-[#0a0a0a]"></div>
-    <div class="absolute top-0 left-0 w-96 h-96 bg-[#c6a27a]/5 rounded-full blur-3xl animate-pulse"></div>
+<section class="relative py-16 sm:py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#12100e] to-[#1c1814]"></div>
     <div class="relative z-10 max-w-3xl mx-auto text-center px-4">
-        <div class="inline-block glass px-4 py-1 rounded-full text-xs tracking-wider mb-4 text-readable">
-            <i class="fas fa-envelope text-[#c6a27a] mr-1"></i> THE FIRST CLASS CIRCLE
+        <div class="inline-block glass px-3 sm:px-4 py-1 rounded-full text-xs tracking-wider mb-3 sm:mb-4 text-cream">
+            <i class="fas fa-envelope text-gold mr-1"></i> THE FIRST CLASS CIRCLE
         </div>
-        <h3 class="font-serif text-3xl md:text-4xl font-bold mb-4 text-readable">Become an Insider</h3>
-        <p class="text-gray-400 mb-6">Receive early access to drops, exclusive invites, and 15% off your first order</p>
+        <h3 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-cream">Become an Insider</h3>
+        <p class="text-stone text-sm sm:text-base mb-5 sm:mb-6">Receive early access to drops, exclusive invites, and 15% off your first order</p>
         <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input type="email" id="newsletterEmail" placeholder="Your email address" class="flex-1 px-5 py-3 bg-white/5 border border-white/10 rounded-full focus:outline-none focus:border-[#c6a27a] transition-all">
-            <button id="newsletterBtn" class="px-8 py-3 bg-[#c6a27a] text-black rounded-full font-semibold hover:bg-[#d4b08c] transition-all hover:scale-105">Subscribe</button>
+            <input type="email" id="newsletterEmail" placeholder="Your email address" class="flex-1 px-4 sm:px-5 py-3 bg-white/5 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-all text-cream text-sm">
+            <button id="newsletterBtn" class="px-6 sm:px-8 py-3 bg-gold text-ebony rounded-full font-semibold hover:bg-gold-light transition-all hover:scale-105 text-sm sm:text-base">Subscribe</button>
         </div>
     </div>
 </section>
 
 <!-- Footer -->
-<footer class="border-t border-white/10 pt-16 pb-8">
+<footer class="border-t border-white/10 pt-12 sm:pt-16 pb-6 sm:pb-8">
     <div class="max-w-7xl mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-            <div class="md:col-span-2">
-                <div class="text-2xl font-serif font-bold mb-4 text-readable">F·CLASS <span class="gradient-text">BOUTIQUE</span></div>
-                <p class="text-gray-400 text-sm mb-4">The definitive destination for unisex luxury. Curated from the world's most prestigious maisons.</p>
-                <div class="flex space-x-4">
-                    <i class="fab fa-instagram text-xl hover:text-[#c6a27a] transition cursor-pointer hover:scale-110 text-readable"></i>
-                    <i class="fab fa-twitter text-xl hover:text-[#c6a27a] transition cursor-pointer hover:scale-110 text-readable"></i>
-                    <i class="fab fa-facebook text-xl hover:text-[#c6a27a] transition cursor-pointer hover:scale-110 text-readable"></i>
-                    <i class="fab fa-tiktok text-xl hover:text-[#c6a27a] transition cursor-pointer hover:scale-110 text-readable"></i>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 text-center sm:text-left">
+            <div class="sm:col-span-2">
+                <div class="text-xl sm:text-2xl font-serif font-bold mb-1 text-cream cursor-pointer" onclick="scrollToTop()">FIRST CLASS <span class="gradient-text">UNIQUE</span></div>
+                <p class="text-xs sm:text-sm text-gold mb-1">where fashion meets comfort</p>
+                <p class="text-stone text-xs sm:text-sm mb-2 cursor-pointer" onclick="showLocation()">📍 Victoria Island, Lagos, Nigeria</p>
+                <p class="text-stone text-xs sm:text-sm mb-4">The definitive destination for unisex luxury in West Africa.</p>
+                <div class="flex justify-center sm:justify-start space-x-5">
+                    <a href="https://instagram.com/firstclassunique" target="_blank" class="text-xl sm:text-2xl text-stone hover:text-gold transition cursor-pointer hover:scale-110"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@firstclassunique" target="_blank" class="text-xl sm:text-2xl text-stone hover:text-gold transition cursor-pointer hover:scale-110"><i class="fab fa-tiktok"></i></a>
                 </div>
             </div>
             <div>
-                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-readable">Shop</h4>
-                <ul class="space-y-2 text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">New Arrivals</a></li>
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">Best Sellers</a></li>
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">Limited Edition</a></li>
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">Archive Sale</a></li>
+                <h4 class="font-semibold mb-3 text-xs sm:text-sm uppercase tracking-wider text-cream">Shop</h4>
+                <ul class="space-y-2 text-xs sm:text-sm text-stone">
+                    <li><a href="#" onclick="scrollToSection('products'); showToast('✨ New arrivals coming soon!'); return false;" class="hover:text-gold transition">New Arrivals</a></li>
+                    <li><a href="#" onclick="scrollToSection('products'); filterProducts('all'); return false;" class="hover:text-gold transition">Best Sellers</a></li>
+                    <li><a href="#" onclick="showToast('🔥 Limited edition pieces — exclusive to Lagos boutique'); return false;" class="hover:text-gold transition">Limited Edition</a></li>
+                    <li><a href="#" onclick="showToast('👥 Unisex collection — designed for everyone'); return false;" class="hover:text-gold transition">Unisex Collection</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-readable">Support</h4>
-                <ul class="space-y-2 text-sm text-gray-400">
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">Concierge</a></li>
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">Shipping & Returns</a></li>
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">Size Guide</a></li>
-                    <li><a href="#" class="hover:text-[#c6a27a] transition">FAQs</a></li>
+                <h4 class="font-semibold mb-3 text-xs sm:text-sm uppercase tracking-wider text-cream">Support</h4>
+                <ul class="space-y-2 text-xs sm:text-sm text-stone">
+                    <li><a href="#" onclick="showToast('📞 Concierge: +234 800 123 4567 | 24/7 WhatsApp support'); return false;" class="hover:text-gold transition">Concierge</a></li>
+                    <li><a href="#" onclick="showToast('🚚 Free shipping within Lagos. International shipping available.'); return false;" class="hover:text-gold transition">Shipping (Lagos & Int'l)</a></li>
+                    <li><a href="#" onclick="showToast('📏 Size guide sent to your email. Request now!'); return false;" class="hover:text-gold transition">Size Guide</a></li>
+                    <li><a href="#" onclick="showToast('❓ FAQs: Visit our FAQ page or chat with concierge'); return false;" class="hover:text-gold transition">FAQs</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-semibold mb-3 text-sm uppercase tracking-wider text-readable">Payments</h4>
-                <div class="flex gap-3 text-2xl mb-3 text-readable">
-                    <i class="fab fa-cc-visa hover:scale-110 transition"></i>
-                    <i class="fab fa-cc-mastercard hover:scale-110 transition"></i>
-                    <i class="fab fa-cc-amex hover:scale-110 transition"></i>
-                    <i class="fas fa-credit-card hover:scale-110 transition"></i>
-                    <span class="text-sm font-semibold">Verve</span>
+                <h4 class="font-semibold mb-3 text-xs sm:text-sm uppercase tracking-wider text-cream">Payments</h4>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4">
+                    <div onclick="openPaymentModal('Visa')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
+                        <i class="fab fa-cc-visa text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
+                        <span class="text-[10px] mt-1 text-stone">Visa</span>
+                    </div>
+                    <div onclick="openPaymentModal('Mastercard')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
+                        <i class="fab fa-cc-mastercard text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
+                        <span class="text-[10px] mt-1 text-stone">Mastercard</span>
+                    </div>
+                    <div onclick="openPaymentModal('American Express')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
+                        <i class="fab fa-cc-amex text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
+                        <span class="text-[10px] mt-1 text-stone">Amex</span>
+                    </div>
+                    <div onclick="openPaymentModal('Credit Card')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
+                        <i class="fas fa-credit-card text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
+                        <span class="text-[10px] mt-1 text-stone">Card</span>
+                    </div>
+                    <div onclick="openPaymentModal('Verve')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
+                        <span class="text-sm sm:text-base font-semibold text-gold">Verve</span>
+                        <span class="text-[10px] text-stone">Local</span>
+                    </div>
                 </div>
-                <p class="text-xs text-gray-500">🔒 SSL Encrypted<br>🔒 PCI Compliant</p>
+                <p class="text-xs text-stone mt-3 cursor-pointer" onclick="showToast('🔒 Your payment info is SSL encrypted and secure')">🔒 SSL Encrypted</p>
+                <p class="text-xs text-stone cursor-pointer" onclick="showLocation()">📍 Lagos, Nigeria</p>
             </div>
         </div>
-        <div class="text-center text-gray-500 text-xs pt-8 mt-8 border-t border-white/10">
-            © 2026 F·Class Boutique — The Epitome of Unisex Luxury. All rights reserved.
+        <div class="text-center text-stone text-[10px] sm:text-xs pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-white/10">
+            © 2026 First Class Unique Boutique — Where Fashion Meets Comfort. Proudly based in Lagos, Nigeria.
         </div>
     </div>
 </footer>
 
+<!-- Payment Modal - WITH STANDARDIZED CARD INPUTS -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-serif text-xl font-bold text-cream">Pay with <span id="paymentMethodName" class="text-gold">Visa</span></h3>
+            <button onclick="closePaymentModal()" class="text-2xl text-cream hover:text-gold">&times;</button>
+        </div>
+        <div class="space-y-4">
+            <!-- Card Number - Auto format with spaces every 4 digits -->
+            <div>
+                <label class="text-xs text-stone mb-1 block">Card Number</label>
+                <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone payment-input">
+            </div>
+            
+            <!-- Expiry (MM/YY) - Auto adds / after 2 digits -->
+            <div class="flex gap-3">
+                <div class="flex-1">
+                    <label class="text-xs text-stone mb-1 block">Expiry Date</label>
+                    <input type="text" id="expiryDate" maxlength="5" placeholder="MM/YY" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone payment-input">
+                </div>
+                <div class="flex-1">
+                    <label class="text-xs text-stone mb-1 block">CVV</label>
+                    <input type="text" id="cvv" maxlength="4" placeholder="123" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone payment-input">
+                </div>
+            </div>
+            
+            <div>
+                <label class="text-xs text-stone mb-1 block">Cardholder Name</label>
+                <input type="text" id="cardholderName" placeholder="John Doe" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
+            </div>
+            
+            <button onclick="processPayment()" class="w-full py-3 bg-gold text-ebony rounded-full font-semibold hover:bg-gold-light transition">Pay Now</button>
+            <p class="text-xs text-stone text-center">🔒 Secure payment processing</p>
+        </div>
+    </div>
+</div>
+
+<!-- Login/Register Modal -->
+<div id="loginRegisterModal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-serif text-xl font-bold text-cream" id="modalTitle">Login</h3>
+            <button onclick="closeLoginModal()" class="text-2xl text-cream hover:text-gold">&times;</button>
+        </div>
+        
+        <div id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email Address" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
+            <input type="password" id="loginPassword" placeholder="Password" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
+            <button onclick="login()" class="w-full py-3 bg-gold text-ebony rounded-full font-semibold mb-3">Login</button>
+            <p class="text-center text-stone text-sm">Don't have an account? <a href="#" onclick="showRegisterForm()" class="text-gold hover:underline">Register</a></p>
+        </div>
+        
+        <div id="registerForm" style="display:none;">
+            <input type="text" id="regName" placeholder="Full Name" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
+            <input type="email" id="regEmail" placeholder="Email Address" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
+            <input type="password" id="regPassword" placeholder="Password" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
+            <button onclick="register()" class="w-full py-3 bg-gold text-ebony rounded-full font-semibold mb-3">Register</button>
+            <p class="text-center text-stone text-sm">Already have an account? <a href="#" onclick="showLoginForm()" class="text-gold hover:underline">Login</a></p>
+        </div>
+    </div>
+</div>
+
 <!-- Cart Sidebar -->
-<div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-[500px] h-full bg-[#0a0a0a] shadow-2xl z-50 transform translate-x-full transition-transform duration-500 ease-out">
+<div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-[450px] md:w-[500px] h-full bg-[#12100e] shadow-2xl z-50 transform translate-x-full transition-transform duration-500 ease-out">
     <div class="h-full flex flex-col">
-        <div class="p-6 border-b border-white/10 flex justify-between items-center">
-            <h2 class="font-serif text-2xl font-bold text-readable">Your Cart</h2>
-            <button id="closeCartBtn" class="text-3xl hover:text-[#c6a27a] transition hover:rotate-90 text-readable">&times;</button>
+        <div class="p-4 sm:p-6 border-b border-white/10 flex justify-between items-center">
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream">Your Cart</h2>
+            <button id="closeCartBtn" class="text-2xl sm:text-3xl hover:text-gold transition text-cream">&times;</button>
         </div>
-        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <p class="text-gray-500 text-center py-8">Your cart awaits luxury</p>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+            <p class="text-stone text-center py-8">Your cart awaits luxury</p>
         </div>
-        <div class="border-t border-white/10 p-6">
+        <div class="border-t border-white/10 p-4 sm:p-6">
             <div class="space-y-3 mb-4">
-                <div class="flex justify-between text-readable">
-                    <span class="text-gray-400">Subtotal</span>
+                <div class="flex justify-between text-cream text-sm sm:text-base">
+                    <span class="text-stone">Subtotal</span>
                     <span id="cartSubtotal" class="font-semibold">$0.00</span>
                 </div>
-                <div class="flex justify-between text-sm">
-                    <span class="text-gray-400">Shipping</span>
-                    <span class="text-gray-400">Calculated at checkout</span>
+                <div class="flex justify-between text-xs sm:text-sm">
+                    <span class="text-stone">Shipping</span>
+                    <span class="text-stone">Free (Lagos)</span>
                 </div>
-                <div class="flex justify-between text-lg font-bold pt-3 border-t border-white/10 text-readable">
+                <div class="flex justify-between text-base sm:text-lg font-bold pt-3 border-t border-white/10 text-cream">
                     <span>Total</span>
                     <span id="cartTotalPrice">$0.00</span>
                 </div>
             </div>
-            <div class="mb-4">
-                <div class="flex gap-2">
-                    <input type="text" id="couponCode" placeholder="Promo code" class="flex-1 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm focus:outline-none focus:border-[#c6a27a]">
-                    <button id="applyCouponBtn" class="px-4 py-2 border border-[#c6a27a] text-[#c6a27a] rounded-full text-sm hover:bg-[#c6a27a] hover:text-black transition">Apply</button>
-                </div>
-            </div>
-            <button id="checkoutBtn" class="w-full py-4 bg-white text-black rounded-full font-semibold hover:bg-[#c6a27a] transition transform hover:scale-[1.02]">Proceed to Checkout</button>
+            <button id="checkoutBtn" class="w-full py-3 sm:py-4 bg-gold text-ebony rounded-full font-semibold hover:bg-gold-light transition transform hover:scale-[1.02] text-sm sm:text-base">Proceed to Checkout</button>
         </div>
     </div>
 </div>
 
 <!-- Wishlist Sidebar -->
-<div id="wishlistSidebar" class="fixed top-0 right-0 w-full sm:w-[450px] h-full bg-[#0a0a0a] shadow-2xl z-50 transform translate-x-full transition-transform duration-500 ease-out">
-    <div class="p-6 border-b border-white/10 flex justify-between items-center">
-        <h2 class="font-serif text-2xl font-bold text-readable">Wishlist</h2>
-        <button id="closeWishlistBtn" class="text-3xl hover:text-[#c6a27a] transition hover:rotate-90 text-readable">&times;</button>
+<div id="wishlistSidebar" class="fixed top-0 right-0 w-full sm:w-[400px] md:w-[450px] h-full bg-[#12100e] shadow-2xl z-50 transform translate-x-full transition-transform duration-500 ease-out">
+    <div class="p-4 sm:p-6 border-b border-white/10 flex justify-between items-center">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream">Wishlist</h2>
+        <button id="closeWishlistBtn" class="text-2xl sm:text-3xl hover:text-gold transition text-cream">&times;</button>
     </div>
-    <div id="wishlistContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
-        <p class="text-gray-500 text-center py-8">Your wishlist is empty</p>
-    </div>
-</div>
-
-<!-- Quick View Modal -->
-<div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" id="modalBackdrop"></div>
-    <div class="relative bg-[#0a0a0a] rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto z-10 modal-enter">
-        <button id="closeModalBtn" class="absolute top-4 right-4 text-3xl hover:text-[#c6a27a] transition z-10 text-readable">&times;</button>
-        <div id="quickViewContent" class="p-6 md:p-8"></div>
-    </div>
-</div>
-
-<!-- Search Modal -->
-<div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4">
-    <div class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
-    <div class="relative z-10 w-full max-w-2xl">
-        <div class="flex justify-between items-center mb-6">
-            <h3 class="font-serif text-2xl text-readable">Search Collection</h3>
-            <button id="closeSearchBtn" class="text-3xl hover:text-[#c6a27a] text-readable">&times;</button>
-        </div>
-        <input type="text" id="globalSearchInput" placeholder="Search for bags, shoes, watches..." class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-2xl focus:outline-none focus:border-[#c6a27a] text-lg">
-        <div id="globalSearchResults" class="mt-6 space-y-3 max-h-96 overflow-y-auto"></div>
+    <div id="wishlistContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <p class="text-stone text-center py-8">Your wishlist is empty</p>
     </div>
 </div>
 
 <script>
-    // ========== PRODUCT DATABASE ==========
-   const products = [
-    { id: 1, name: "The Rirkin Heritage Bag", category: "bags", price: 1290, originalPrice: 1890, rating: 4.8, reviews: 124, stock: 15, image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600&h=750&fit=crop", badge: "Limited", brand: "Chanel", isNew: true },
+    const products = [
+        { id: 1, name: "The Heritage Tote", category: "bags", price: 1290, originalPrice: 1890, rating: 4.8, reviews: 124, stock: 15, image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600&h=750&fit=crop", badge: "Limited", brand: "Chanel" },
+        { id: 2, name: "Lagos Loafers", category: "shoes", price: 890, originalPrice: 1200, rating: 4.9, reviews: 89, stock: 8, image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&h=750&fit=crop", badge: "Best Seller", brand: "Gucci" },
+        { id: 3, name: "Chronograph Elite", category: "watches", price: 2450, originalPrice: 3200, rating: 4.7, reviews: 56, stock: 5, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=750&fit=crop", badge: "Swiss Made", brand: "Rolex" },
+        { id: 4, name: "Unisex Silk Overshirt", category: "clothing", price: 550, originalPrice: 780, rating: 4.6, reviews: 42, stock: 25, image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=750&fit=crop", badge: "Eco", brand: "Prada" },
+        { id: 5, name: "Oblique Tote", category: "bags", price: 1850, originalPrice: 2400, rating: 4.9, reviews: 203, stock: 3, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600&h=750&fit=crop", badge: "Exclusive", brand: "Dior" },
+        { id: 6, name: "Unisex Runner", category: "shoes", price: 720, originalPrice: 950, rating: 4.5, reviews: 67, stock: 12, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=750&fit=crop", badge: "Limited", brand: "Balenciaga" },
+        { id: 7, name: "Gold Skeleton Watch", category: "watches", price: 1890, originalPrice: 2600, rating: 4.8, reviews: 34, stock: 7, image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=600&h=750&fit=crop", badge: "Limited Ed", brand: "Cartier" },
+        { id: 8, name: "Cashmere Hoodie", category: "clothing", price: 430, originalPrice: 620, rating: 4.7, reviews: 98, stock: 30, image: "https://images.unsplash.com/photo-1602810319428-019690571b5b?w=600&h=750&fit=crop", badge: "Sale", brand: "Fendi" },
+        { id: 9, name: "Leather Card Holder", category: "accessories", price: 290, originalPrice: 450, rating: 4.5, reviews: 112, stock: 50, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=750&fit=crop", badge: "Gift", brand: "Hermès" },
+        { id: 10, name: "Shield Sunglasses", category: "accessories", price: 450, originalPrice: 650, rating: 4.6, reviews: 87, stock: 20, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&h=750&fit=crop", badge: "Trending", brand: "Dior" }
+    ];
 
-    { id: 2, name: "Odogwu Italian Loafers", category: "shoes", price: 890, originalPrice: 1200, rating: 4.9, reviews: 89, stock: 8, image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&h=750&fit=crop", badge: "Best Seller", brand: "Gucci", isNew: false },
-
-    { id: 3, name: "CasaBlanc Chronograph", category: "watches", price: 2450, originalPrice: 3200, rating: 4.7, reviews: 56, stock: 5, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=750&fit=crop", badge: "Swiss Made", brand: "Rolex", isNew: true },
-
-    { id: 4, name: "Silk Blend Overshirt", category: "clothing", price: 550, originalPrice: 780, rating: 4.6, reviews: 42, stock: 25, image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=750&fit=crop", badge: "Eco", brand: "Prada", isNew: false },
-
-    { id: 5, name: "Dior Oblique Tote", category: "bags", price: 1850, originalPrice: 2400, rating: 4.9, reviews: 203, stock: 3, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600&h=750&fit=crop", badge: "Exclusive", brand: "Dior", isNew: true },
-
-    { id: 6, name: "Luxury Runner Sneakers", category: "shoes", price: 720, originalPrice: 950, rating: 4.5, reviews: 67, stock: 12, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=750&fit=crop", badge: "Limited", brand: "Balenciaga", isNew: true },
-
-    { id: 7, name: "Rose Gold Skeleton", category: "watches", price: 1890, originalPrice: 2600, rating: 4.8, reviews: 34, stock: 7, image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=600&h=750&fit=crop", badge: "Limited Ed", brand: "Cartier", isNew: false },
-
-    { id: 8, name: "Cashmere Blend Hoodie", category: "clothing", price: 430, originalPrice: 620, rating: 4.7, reviews: 98, stock: 30, image: "https://images.unsplash.com/photo-1602810319428-019690571b5b?w=600&h=750&fit=crop", badge: "Sale", brand: "Fendi", isNew: false },
-
-    { id: 9, name: "Quilted Crossbody", category: "bags", price: 990, originalPrice: 1350, rating: 4.6, reviews: 78, stock: 10, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=750&fit=crop", badge: "Vintage", brand: "YSL", isNew: false },
-
-    { id: 10, name: "Monogram Belt Boots", category: "shoes", price: 1120, originalPrice: 1550, rating: 4.8, reviews: 45, stock: 6, image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&h=750&fit=crop", badge: "Handmade", brand: "Louis Vuitton", isNew: true },
-
-    { id: 11, name: "Diamond Dial Watch", category: "watches", price: 3200, originalPrice: 4500, rating: 5.0, reviews: 23, stock: 2, image: "https://images.unsplash.com/photo-1518544801976-3e159e50e5bb?w=600&h=750&fit=crop", badge: "Luxury", brand: "Patek Philippe", isNew: true },
-
-    { id: 12, name: "Velvet Blazer", category: "clothing", price: 890, originalPrice: 1200, rating: 4.7, reviews: 56, stock: 14, image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&h=750&fit=crop", badge: "Unisex", brand: "Armani", isNew: false },
-
-    { id: 13, name: "Leather Card Holder", category: "accessories", price: 290, originalPrice: 450, rating: 4.5, reviews: 112, stock: 50, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=750&fit=crop", badge: "Gift", brand: "Hermès", isNew: true },
-
-    { id: 14, name: "Shield Sunglasses", category: "accessories", price: 450, originalPrice: 650, rating: 4.6, reviews: 87, stock: 20, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&h=750&fit=crop", badge: "Trending", brand: "Dior", isNew: true },
-
-    { id: 15, name: "Silk Scarf", category: "accessories", price: 180, originalPrice: 280, rating: 4.4, reviews: 203, stock: 45, image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=750&fit=crop", badge: "Iconic", brand: "Hermès", isNew: false }
-];
-    
-    // ========== STATE MANAGEMENT ==========
-    let cart = JSON.parse(localStorage.getItem('fclass_cart')) || [];
-    let wishlist = JSON.parse(localStorage.getItem('fclass_wishlist')) || [];
-    let recentlyViewed = JSON.parse(localStorage.getItem('fclass_recently')) || [];
+    let cart = JSON.parse(localStorage.getItem('fcu_cart')) || [];
+    let wishlist = JSON.parse(localStorage.getItem('fcu_wishlist')) || [];
     let displayCount = 8;
     let currentFilter = 'all';
     let currentSort = 'default';
-    let priceRange = { min: 0, max: 5000 };
-    let ratingFilter = [];
-    let inStockOnly = false;
-    let brandFilter = 'all';
-    let discountPercent = 0;
-    let couponApplied = false;
     
-    // ========== HELPER FUNCTIONS ==========
+    let currentUser = JSON.parse(localStorage.getItem('fcu_currentUser')) || null;
+    let users = JSON.parse(localStorage.getItem('fcu_users')) || [];
+
+    // ========== PAYMENT CARD FORMATTING FUNCTIONS ==========
+    
+    // Format card number with spaces every 4 digits
+    function formatCardNumber(input) {
+        let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+        if (value.length > 16) value = value.slice(0, 16);
+        let formatted = '';
+        for (let i = 0; i < value.length; i++) {
+            if (i > 0 && i % 4 === 0) formatted += ' ';
+            formatted += value[i];
+        }
+        input.value = formatted;
+    }
+    
+    // Format expiry date: auto-add / after 2 digits
+    function formatExpiryDate(input) {
+        let value = input.value.replace(/[^0-9]/g, '');
+        if (value.length > 4) value = value.slice(0, 4);
+        
+        if (value.length >= 3) {
+            let month = value.slice(0, 2);
+            let year = value.slice(2, 4);
+            if (parseInt(month) > 12) month = '12';
+            if (parseInt(month) < 1) month = '01';
+            input.value = month + '/' + year;
+        } else if (value.length === 2) {
+            let month = value;
+            if (parseInt(month) > 12) month = '12';
+            if (parseInt(month) < 1) month = '01';
+            input.value = month + '/';
+        } else {
+            input.value = value;
+        }
+    }
+    
+    // Format CVV: numbers only, max 4 digits
+    function formatCVV(input) {
+        input.value = input.value.replace(/[^0-9]/g, '').slice(0, 3);
+    }
+    
+    // ========== CORE FUNCTIONS ==========
+    
     function showToast(message, isError = false) {
         const toast = document.getElementById('toast');
         toast.textContent = message;
-        toast.style.background = isError ? '#dc2626' : '#c6a27a';
-        toast.style.color = isError ? 'white' : 'black';
+        toast.style.background = isError ? '#dc2626' : '#c6a15b';
+        toast.style.color = isError ? 'white' : '#12100e';
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2500);
     }
+
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+    function showLocation() { showToast('📍 First Class Unique Boutique — 123 Victoria Island, Lagos, Nigeria. Open Mon-Sat 10am-8pm'); }
     
-    function saveCart() {
-        localStorage.setItem('fclass_cart', JSON.stringify(cart));
-        updateCartUI();
-        updateCartBadge();
+    function openPaymentModal(method) {
+        document.getElementById('paymentMethodName').innerText = method;
+        document.getElementById('paymentModal').classList.add('active');
+        // Clear payment form fields
+        document.getElementById('cardNumber').value = '';
+        document.getElementById('expiryDate').value = '';
+        document.getElementById('cvv').value = '';
+        document.getElementById('cardholderName').value = '';
+    }
+    function closePaymentModal() { document.getElementById('paymentModal').classList.remove('active'); }
+    
+    function processPayment() {
+        const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+        const expiry = document.getElementById('expiryDate').value;
+        const cvv = document.getElementById('cvv').value;
+        const cardholder = document.getElementById('cardholderName').value.trim();
+        
+        if (!cardNumber || cardNumber.length < 16) {
+            showToast('Please enter a valid 16-digit card number', true);
+            return;
+        }
+        if (!expiry || expiry.length < 5) {
+            showToast('Please enter valid expiry date (MM/YY)', true);
+            return;
+        }
+        if (!cvv || cvv.length < 3) {
+            showToast('Please enter valid CVV', true);
+            return;
+        }
+        if (!cardholder) {
+            showToast('Please enter cardholder name', true);
+            return;
+        }
+        
+        showToast('💳 Payment processed successfully! Thank you for shopping with First Class Unique.');
+        closePaymentModal();
     }
     
+    function filterProducts(cat) { currentFilter = cat; displayCount = 8; renderProducts(); }
+
+    // Login/Register Functions
+    function openLoginModal() { 
+        document.getElementById('loginRegisterModal').classList.add('active');
+        showLoginForm();
+    }
+    function closeLoginModal() { document.getElementById('loginRegisterModal').classList.remove('active'); }
+    
+    function showRegisterForm() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+        document.getElementById('modalTitle').innerText = 'Register';
+    }
+    
+    function showLoginForm() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+        document.getElementById('modalTitle').innerText = 'Login';
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginPassword').value = '';
+    }
+    
+    function register() {
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        
+        if (!name || !email || !password) {
+            showToast('Please fill all fields', true);
+            return;
+        }
+        if (users.find(u => u.email === email)) {
+            showToast('Email already registered', true);
+            return;
+        }
+        
+        users.push({ name, email, password });
+        localStorage.setItem('fcu_users', JSON.stringify(users));
+        currentUser = { name, email };
+        localStorage.setItem('fcu_currentUser', JSON.stringify(currentUser));
+        showToast(`Welcome ${name}!`);
+        closeLoginModal();
+        updateUserUI();
+    }
+    
+    function login() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (!user) {
+            showToast('Invalid email or password', true);
+            return;
+        }
+        
+        currentUser = user;
+        localStorage.setItem('fcu_currentUser', JSON.stringify(currentUser));
+        showToast(`Welcome back ${user.name}!`);
+        closeLoginModal();
+        updateUserUI();
+    }
+    
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('fcu_currentUser');
+        showToast('Logged out successfully');
+        updateUserUI();
+        document.getElementById('userDropdown').classList.remove('show');
+    }
+    
+    function updateUserUI() {
+        const userIcon = document.getElementById('userIcon');
+        const loginMenuBtn = document.getElementById('loginMenuBtn');
+        const logoutMenuBtn = document.getElementById('logoutMenuBtn');
+        const userInfo = document.getElementById('userInfo');
+        
+        if (currentUser) {
+            userIcon.className = 'fas fa-user-check text-ebony text-xs sm:text-sm';
+            loginMenuBtn.classList.add('hidden');
+            logoutMenuBtn.classList.remove('hidden');
+            userInfo.innerHTML = `<span class="text-gold font-semibold">${currentUser.name}</span><br><span class="text-stone text-xs">Logged in</span>`;
+        } else {
+            userIcon.className = 'fas fa-user text-ebony text-xs sm:text-sm';
+            loginMenuBtn.classList.remove('hidden');
+            logoutMenuBtn.classList.add('hidden');
+            userInfo.innerHTML = '<span class="text-stone text-xs">Not logged in</span><br><span class="text-gold text-xs">Click to login</span>';
+        }
+    }
+
+    // Cart Functions
+    function saveCart() {
+        localStorage.setItem('fcu_cart', JSON.stringify(cart));
+        updateCartUI();
+        document.getElementById('cartCountBadge').innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
     function saveWishlist() {
-        localStorage.setItem('fclass_wishlist', JSON.stringify(wishlist));
-        updateWishlistUI();
+        localStorage.setItem('fcu_wishlist', JSON.stringify(wishlist));
         document.getElementById('wishlistBadge').innerText = wishlist.length;
         document.getElementById('wishlistBadge').classList.toggle('hidden', wishlist.length === 0);
     }
-    
-    function updateCartBadge() {
-        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-        document.getElementById('cartCountBadge').innerText = count;
-    }
-    
+
     function addToCart(productId, quantity = 1) {
         const product = products.find(p => p.id === productId);
-        const existingItem = cart.find(item => item.id === productId);
-        
-        if (existingItem) {
-            if (existingItem.quantity + quantity <= product.stock) {
-                existingItem.quantity += quantity;
-            } else {
-                showToast('Insufficient stock', true);
-                return;
-            }
-        } else {
-            if (product.stock >= quantity) {
-                cart.push({ ...product, quantity: quantity });
-            } else {
-                showToast('Insufficient stock', true);
-                return;
-            }
-        }
-        
+        const existing = cart.find(item => item.id === productId);
+        if (existing) existing.quantity += quantity;
+        else cart.push({ ...product, quantity });
         saveCart();
         showToast(`✨ ${product.name} added to cart`);
-        
-        // Animate cart icon
-        const cartIcon = document.getElementById('cartIconBtn');
-        cartIcon.style.transform = 'scale(1.2)';
-        setTimeout(() => cartIcon.style.transform = '', 300);
     }
-    
-    function removeFromCart(productId) {
-        cart = cart.filter(item => item.id !== productId);
-        saveCart();
-        showToast('Item removed');
-    }
-    
-    function updateQuantity(productId, delta) {
-        const item = cart.find(item => item.id === productId);
-        if (item) {
-            const newQty = item.quantity + delta;
-            if (newQty <= 0) {
-                removeFromCart(productId);
-            } else if (newQty <= products.find(p => p.id === productId).stock) {
-                item.quantity = newQty;
-                saveCart();
-            } else {
-                showToast('Maximum stock reached', true);
-            }
-        }
-    }
-    
+
     function toggleWishlist(productId) {
         const index = wishlist.indexOf(productId);
-        if (index === -1) {
-            wishlist.push(productId);
-            showToast('❤️ Added to wishlist');
-            const wishlistIcon = document.getElementById('wishlistIcon');
-            wishlistIcon.style.transform = 'scale(1.2)';
-            setTimeout(() => wishlistIcon.style.transform = '', 300);
-        } else {
-            wishlist.splice(index, 1);
-            showToast('Removed from wishlist');
-        }
+        if (index === -1) { wishlist.push(productId); showToast('❤️ Added to wishlist'); }
+        else { wishlist.splice(index, 1); showToast('Removed from wishlist'); }
         saveWishlist();
         renderProducts();
+        updateWishlistUI();
     }
-    
+
     function getFilteredProducts() {
         let filtered = [...products];
-        
-        if (currentFilter !== 'all') {
-            filtered = filtered.filter(p => p.category === currentFilter);
-        }
-        filtered = filtered.filter(p => p.price >= priceRange.min && p.price <= priceRange.max);
-        if (ratingFilter.length > 0) {
-            const minRating = Math.min(...ratingFilter);
-            filtered = filtered.filter(p => p.rating >= minRating);
-        }
-        if (inStockOnly) {
-            filtered = filtered.filter(p => p.stock > 0);
-        }
-        if (brandFilter !== 'all') {
-            filtered = filtered.filter(p => p.brand === brandFilter);
-        }
-        
-        if (currentSort === 'price-asc') {
-            filtered.sort((a, b) => a.price - b.price);
-        } else if (currentSort === 'price-desc') {
-            filtered.sort((a, b) => b.price - a.price);
-        } else if (currentSort === 'rating') {
-            filtered.sort((a, b) => b.rating - a.rating);
-        }
-        
+        if (currentFilter !== 'all') filtered = filtered.filter(p => p.category === currentFilter);
+        if (currentSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+        else if (currentSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+        else if (currentSort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
         return filtered;
     }
-    
+
     function renderProducts() {
         const filtered = getFilteredProducts();
         const displayProducts = filtered.slice(0, displayCount);
         const grid = document.getElementById('productsGrid');
         
         if (displayProducts.length === 0) {
-            grid.innerHTML = '<div class="col-span-full text-center py-20"><i class="fas fa-search text-5xl text-gray-600 mb-4"></i><p class="text-gray-500 text-readable">No pieces found. Refine your search.</p></div>';
+            grid.innerHTML = '<div class="col-span-full text-center py-20"><i class="fas fa-search text-4xl sm:text-5xl text-stone mb-4"></i><p class="text-stone">No pieces found.</p></div>';
             return;
         }
         
-        grid.innerHTML = displayProducts.map((product, index) => `
-            <div class="product-card-3d glass-card rounded-2xl overflow-hidden cursor-pointer group hover-lift" data-id="${product.id}" style="animation: fadeInUp 0.6s ease-out ${index * 0.05}s both;">
-                <div class="relative img-zone" style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden;">
-                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" loading="lazy">
-                    <div class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full text-readable z-10">${product.badge}</div>
-                    <button class="wishlist-btn absolute top-3 right-3 bg-black/50 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center hover:bg-[#c6a27a] transition z-10" data-id="${product.id}">
-                        <i class="fas fa-heart ${wishlist.includes(product.id) ? 'text-[#c6a27a]' : 'text-white'}"></i>
+        grid.innerHTML = displayProducts.map(product => `
+            <div class="glass-card rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer group" data-id="${product.id}">
+                <div class="relative product-img-zone">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute top-2 sm:top-3 left-2 sm:left-3 bg-ebony/80 backdrop-blur-sm text-gold text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">${product.badge}</div>
+                    <button class="wishlist-btn absolute top-2 sm:top-3 right-2 sm:right-3 bg-ebony/50 backdrop-blur-sm rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center hover:bg-gold transition z-10" data-id="${product.id}">
+                        <i class="fas fa-heart text-sm sm:text-base ${wishlist.includes(product.id) ? 'text-gold' : 'text-cream'}"></i>
                     </button>
-                    ${product.originalPrice > product.price ? `<div class="absolute bottom-3 left-3 bg-[#c6a27a] text-black text-xs px-3 py-1 rounded-full font-semibold z-10">-${Math.round((1 - product.price/product.originalPrice)*100)}%</div>` : ''}
-                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3 z-20">
-                        <button class="quick-view-btn px-6 py-2 bg-white text-black rounded-full text-sm font-semibold hover:bg-[#c6a27a] transition" data-id="${product.id}">Quick View</button>
-                        <button class="add-to-cart-btn px-6 py-2 border border-white text-white rounded-full text-sm font-semibold hover:bg-white hover:text-black transition" data-id="${product.id}">Add to Cart</button>
+                    <div class="absolute inset-0 bg-ebony/70 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3">
+                        <button class="quick-view-btn px-3 sm:px-6 py-1.5 sm:py-2 bg-gold text-ebony rounded-full text-xs sm:text-sm font-semibold hover:bg-gold-light transition" data-id="${product.id}">Quick View</button>
+                        <button class="add-to-cart-btn px-3 sm:px-6 py-1.5 sm:py-2 border border-gold text-cream rounded-full text-xs sm:text-sm font-semibold hover:bg-gold hover:text-ebony transition" data-id="${product.id}">Add</button>
                     </div>
                 </div>
-                <div class="p-5">
-                    <div class="flex justify-between items-start mb-2">
-                        <div>
-                            <p class="text-xs text-[#c6a27a] tracking-wider text-readable">${product.brand}</p>
-                            <h3 class="font-semibold text-lg mt-1 text-readable">${product.name}</h3>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <i class="fas fa-star text-yellow-500 text-sm"></i>
-                            <span class="text-sm text-readable">${product.rating}</span>
-                        </div>
+                <div class="p-3 sm:p-5">
+                    <p class="text-[10px] sm:text-xs text-gold tracking-wider">${product.brand}</p>
+                    <h3 class="font-semibold text-sm sm:text-lg mt-1 text-cream">${product.name}</h3>
+                    <div class="flex items-center gap-2 mt-1 sm:mt-2">
+                        <span class="text-base sm:text-2xl font-bold text-cream">$${product.price}</span>
+                        ${product.originalPrice > product.price ? `<span class="text-stone line-through text-xs sm:text-sm">$${product.originalPrice}</span>` : ''}
                     </div>
-                    <div class="flex items-center gap-2 mt-2">
-                        <span class="text-2xl font-bold text-readable">$${product.price}</span>
-                        ${product.originalPrice > product.price ? `<span class="text-gray-500 line-through text-sm">$${product.originalPrice}</span>` : ''}
-                    </div>
-                    <p class="text-xs ${product.stock < 5 ? 'text-red-400' : 'text-green-400'} mt-2 text-readable">${product.stock > 0 ? `${product.stock} available` : 'Out of stock'}</p>
                 </div>
             </div>
         `).join('');
         
         document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                addToCart(parseInt(btn.dataset.id));
-            });
+            btn.addEventListener('click', (e) => { e.stopPropagation(); addToCart(parseInt(btn.dataset.id)); });
         });
         document.querySelectorAll('.wishlist-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleWishlist(parseInt(btn.dataset.id));
-            });
+            btn.addEventListener('click', (e) => { e.stopPropagation(); toggleWishlist(parseInt(btn.dataset.id)); });
         });
         document.querySelectorAll('.quick-view-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                quickView(parseInt(btn.dataset.id));
-            });
-        });
-        document.querySelectorAll('.product-card-3d').forEach(card => {
-            card.addEventListener('click', () => quickView(parseInt(card.dataset.id)));
-        });
-        
-        gsap.fromTo('.product-card-3d', 
-            { opacity: 0, y: 50 },
-            { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power2.out" }
-        );
-    }
-    
-    function quickView(productId) {
-        const product = products.find(p => p.id === productId);
-        addToRecentlyViewed(product);
-        const modal = document.getElementById('quickViewModal');
-        const content = document.getElementById('quickViewContent');
-        
-        content.innerHTML = `
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="img-zoom rounded-2xl overflow-hidden" style="aspect-ratio: 1 / 1;">
-                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
-                </div>
-                <div>
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="text-[#c6a27a] text-sm tracking-wider text-readable">${product.brand}</p>
-                            <h2 class="font-serif text-3xl font-bold mt-2 text-readable">${product.name}</h2>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <i class="fas fa-star text-yellow-500"></i>
-                            <span class="text-readable">${product.rating}</span>
-                            <span class="text-gray-500 text-sm">(${product.reviews})</span>
-                        </div>
-                    </div>
-                    <div class="flex gap-3 mt-4 items-baseline">
-                        <span class="text-3xl font-bold text-readable">$${product.price}</span>
-                        ${product.originalPrice > product.price ? `<span class="text-gray-500 line-through">$${product.originalPrice}</span><span class="text-green-500 text-sm text-readable">Save $${product.originalPrice - product.price}</span>` : ''}
-                    </div>
-                    <div class="mt-6 space-y-4">
-                        <p class="text-gray-300 leading-relaxed text-readable">${product.badge} edition piece. Crafted with precision and heritage. Includes certificate of authenticity.</p>
-                        <div class="flex gap-4">
-                            <div>
-                                <p class="text-sm text-gray-400 mb-2 text-readable">Quantity</p>
-                                <div class="flex items-center gap-3 bg-white/5 rounded-full px-4 py-2">
-                                    <button class="qty-down w-8 h-8 rounded-full hover:bg-white/10 text-readable">-</button>
-                                    <span class="w-8 text-center text-readable" id="modalQty">1</span>
-                                    <button class="qty-up w-8 h-8 rounded-full hover:bg-white/10 text-readable">+</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4 pt-4">
-                            <button class="modal-add-cart flex-1 bg-white text-black py-3 rounded-full font-semibold hover:bg-[#c6a27a] transition text-readable" data-id="${product.id}">
-                                Add to Cart
-                            </button>
-                            <button class="modal-wishlist w-12 h-12 border border-white/20 rounded-full hover:bg-white/10 transition text-readable" data-id="${product.id}">
-                                <i class="fas fa-heart ${wishlist.includes(product.id) ? 'text-[#c6a27a]' : ''}"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="mt-8 pt-6 border-t border-white/10">
-                        <div class="grid grid-cols-3 gap-4 text-center text-sm">
-                            <div class="text-readable"><i class="fas fa-truck text-[#c6a27a]"></i><p class="text-xs mt-1">Free Shipping</p></div>
-                            <div class="text-readable"><i class="fas fa-undo-alt text-[#c6a27a]"></i><p class="text-xs mt-1">30-Day Returns</p></div>
-                            <div class="text-readable"><i class="fas fa-shield-alt text-[#c6a27a]"></i><p class="text-xs mt-1">Authenticity</p></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-        
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        
-        let qty = 1;
-        const stock = product.stock;
-        
-        document.querySelector('.qty-down')?.addEventListener('click', () => {
-            if (qty > 1) {
-                qty--;
-                document.getElementById('modalQty').innerText = qty;
-            }
-        });
-        document.querySelector('.qty-up')?.addEventListener('click', () => {
-            if (qty < stock) {
-                qty++;
-                document.getElementById('modalQty').innerText = qty;
-            }
-        });
-        document.querySelector('.modal-add-cart')?.addEventListener('click', (e) => {
-            addToCart(productId, qty);
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        });
-        document.querySelector('.modal-wishlist')?.addEventListener('click', () => {
-            toggleWishlist(productId);
-            const icon = document.querySelector('.modal-wishlist i');
-            if (icon) icon.classList.toggle('text-[#c6a27a]');
+            btn.addEventListener('click', (e) => { e.stopPropagation(); showToast(`🔍 ${products.find(p=>p.id==parseInt(btn.dataset.id))?.name} — View details in store`); });
         });
     }
-    
-    function addToRecentlyViewed(product) {
-        recentlyViewed = recentlyViewed.filter(p => p.id !== product.id);
-        recentlyViewed.unshift(product);
-        if (recentlyViewed.length > 4) recentlyViewed.pop();
-        localStorage.setItem('fclass_recently', JSON.stringify(recentlyViewed));
-        renderRecentlyViewed();
-    }
-    
-    function renderRecentlyViewed() {
-        const section = document.getElementById('recentlyViewedSection');
-        const grid = document.getElementById('recentlyViewedGrid');
-        if (recentlyViewed.length === 0) {
-            section.classList.add('hidden');
-            return;
-        }
-        section.classList.remove('hidden');
-        grid.innerHTML = recentlyViewed.map(p => `
-            <div class="glass-card rounded-xl overflow-hidden cursor-pointer hover-lift" onclick="quickView(${p.id})">
-                <div style="aspect-ratio: 1 / 1; overflow: hidden;">
-                    <img src="${p.image}" class="w-full h-full object-cover">
-                </div>
-                <div class="p-3">
-                    <p class="text-xs text-[#c6a27a] text-readable">${p.brand}</p>
-                    <p class="text-sm font-semibold truncate text-readable">${p.name}</p>
-                    <p class="text-sm text-readable">$${p.price}</p>
-                </div>
-            </div>
-        `).join('');
-    }
-    
+
     function updateCartUI() {
         const container = document.getElementById('cartItemsContainer');
-        const subtotalSpan = document.getElementById('cartSubtotal');
-        const totalSpan = document.getElementById('cartTotalPrice');
-        
         if (cart.length === 0) {
-            container.innerHTML = '<div class="text-center py-12"><i class="fas fa-shopping-bag text-5xl text-gray-600 mb-4"></i><p class="text-gray-500 text-readable">Your cart is empty</p><p class="text-sm text-gray-600 mt-2 text-readable">Add some luxury to your life</p></div>';
-            subtotalSpan.innerText = '$0.00';
-            totalSpan.innerText = '$0.00';
+            container.innerHTML = '<div class="text-center py-12"><i class="fas fa-shopping-bag text-4xl sm:text-5xl text-stone mb-4"></i><p class="text-stone">Your cart is empty</p></div>';
+            document.getElementById('cartSubtotal').innerText = '$0.00';
+            document.getElementById('cartTotalPrice').innerText = '$0.00';
             return;
         }
-        
         let subtotal = 0;
         container.innerHTML = cart.map(item => {
-            const itemTotal = item.price * item.quantity;
-            subtotal += itemTotal;
-            return `
-                <div class="flex gap-4 border-b border-white/10 pb-4">
-                    <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
-                        <img src="${item.image}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-1">
-                        <h4 class="font-semibold text-readable">${item.name}</h4>
-                        <p class="text-[#c6a27a] text-sm text-readable">$${item.price}</p>
-                        <div class="flex items-center gap-3 mt-2">
-                            <button onclick="window.updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 transition text-readable">-</button>
-                            <span class="text-sm text-readable">${item.quantity}</span>
-                            <button onclick="window.updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 transition text-readable">+</button>
-                            <button onclick="window.removeFromCart(${item.id})" class="ml-auto text-red-400 hover:text-red-300 text-readable"><i class="fas fa-trash-alt"></i></button>
-                        </div>
-                    </div>
-                    <div class="font-bold text-readable">$${itemTotal}</div>
-                </div>
-            `;
+            const total = item.price * item.quantity;
+            subtotal += total;
+            return `<div class="flex gap-3 sm:gap-4 border-b border-white/10 pb-3 sm:pb-4"><div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden"><img src="${item.image}" class="w-full h-full object-cover"></div><div class="flex-1"><h4 class="font-semibold text-sm sm:text-base text-cream">${item.name}</h4><p class="text-gold">$${item.price}</p><div class="flex items-center gap-2 sm:gap-3 mt-1 sm:mt-2"><button onclick="window.updateQuantity(${item.id}, -1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-white/20 text-cream">-</button><span class="text-cream">${item.quantity}</span><button onclick="window.updateQuantity(${item.id}, 1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-white/20 text-cream">+</button><button onclick="window.removeFromCart(${item.id})" class="ml-auto text-red-400"><i class="fas fa-trash-alt"></i></button></div></div><div class="font-bold text-cream">$${total}</div></div>`;
         }).join('');
-        
-        let total = subtotal;
-        if (couponApplied) {
-            const discount = subtotal * (discountPercent / 100);
-            total = subtotal - discount;
-        }
-        
-        subtotalSpan.innerText = `$${subtotal.toFixed(2)}`;
-        totalSpan.innerText = `$${total.toFixed(2)}`;
+        document.getElementById('cartSubtotal').innerText = `$${subtotal.toFixed(2)}`;
+        document.getElementById('cartTotalPrice').innerText = `$${subtotal.toFixed(2)}`;
     }
-    
+
     function updateWishlistUI() {
         const container = document.getElementById('wishlistContainer');
         const wishlistProducts = products.filter(p => wishlist.includes(p.id));
-        
         if (wishlistProducts.length === 0) {
-            container.innerHTML = '<div class="text-center py-12"><i class="fas fa-heart text-5xl text-gray-600 mb-4"></i><p class="text-gray-500 text-readable">Your wishlist is empty</p></div>';
+            container.innerHTML = '<div class="text-center py-12"><i class="fas fa-heart text-4xl sm:text-5xl text-stone mb-4"></i><p class="text-stone">Your wishlist is empty</p></div>';
             return;
         }
-        
-        container.innerHTML = wishlistProducts.map(product => `
-            <div class="flex gap-4 border-b border-white/10 pb-4">
-                <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
-                    <img src="${product.image}" class="w-full h-full object-cover">
-                </div>
-                <div class="flex-1">
-                    <h4 class="font-semibold text-readable">${product.name}</h4>
-                    <p class="text-[#c6a27a] font-bold text-readable">$${product.price}</p>
-                    <button onclick="window.addToCart(${product.id})" class="text-sm text-[#c6a27a] hover:underline mt-1 text-readable">Add to Cart</button>
-                </div>
-                <button onclick="window.toggleWishlist(${product.id})" class="text-red-400 text-readable"><i class="fas fa-heart"></i></button>
+        container.innerHTML = wishlistProducts.map(p => `
+            <div class="flex gap-3 sm:gap-4 border-b border-white/10 pb-3 sm:pb-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden"><img src="${p.image}" class="w-full h-full object-cover"></div>
+                <div class="flex-1"><h4 class="font-semibold text-sm sm:text-base text-cream">${p.name}</h4><p class="text-gold">$${p.price}</p><button onclick="window.addToCart(${p.id})" class="text-xs sm:text-sm text-gold hover:underline mt-1">Add to Cart</button></div>
+                <button onclick="window.toggleWishlist(${p.id})" class="text-gold"><i class="fas fa-heart"></i></button>
             </div>
         `).join('');
     }
-    
-    // ========== ANIMATIONS ==========
-    function initAnimations() {
-        gsap.registerPlugin(ScrollTrigger);
-        
-        const tl = gsap.timeline();
-        tl.fromTo('.hero-badge', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" })
-          .fromTo('.hero-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4")
-          .fromTo('.hero-desc', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4")
-          .fromTo('.hero-buttons', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4")
-          .fromTo('.hero-stats', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, "-=0.4");
-        
-        animateNumber('stat1', 500, 2000);
-        animateNumber('stat2', 24, 2000);
-        animateNumber('stat3', 15, 2000);
-        
-        gsap.fromTo('.category-card', 
-            { opacity: 0, y: 50 },
-            { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, scrollTrigger: { trigger: '.category-card', start: 'top 80%' } }
-        );
-        
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const heroBg = document.getElementById('heroBg');
-            if (heroBg) {
-                heroBg.style.transform = `translateY(${scrolled * 0.5}px) scale(1.1)`;
-            }
-        });
-    }
-    
-    function animateNumber(elementId, targetValue, duration) {
-        const element = document.getElementById(elementId);
-        if (!element) return;
-        
-        let startValue = 0;
-        const increment = targetValue / (duration / 16);
-        
-        const updateNumber = () => {
-            startValue += increment;
-            if (startValue < targetValue) {
-                element.innerText = Math.floor(startValue);
-                requestAnimationFrame(updateNumber);
-            } else {
-                element.innerText = targetValue;
-            }
-        };
-        
-        updateNumber();
-    }
-    
-    function initMagneticButtons() {
-        document.querySelectorAll('.magnetic').forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
-            });
-        });
-    }
-    
-    function initCustomCursor() {
-        const cursor = document.getElementById('customCursor');
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        });
-        
-        document.querySelectorAll('button, a, .category-card, .product-card-3d').forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-        });
-    }
-    
-    // ========== EVENT LISTENERS ==========
+
+    window.updateQuantity = function(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            const newQty = item.quantity + delta;
+            if (newQty <= 0) cart = cart.filter(i => i.id !== id);
+            else item.quantity = newQty;
+            saveCart();
+        }
+    };
+    window.removeFromCart = function(id) { cart = cart.filter(i => i.id !== id); saveCart(); };
+    window.addToCart = addToCart;
+    window.toggleWishlist = toggleWishlist;
+
     function initEventListeners() {
-        document.getElementById('cartIconBtn').addEventListener('click', () => {
-            document.getElementById('cartSidebar').style.transform = 'translateX(0)';
-            updateCartUI();
-        });
-        document.getElementById('closeCartBtn').addEventListener('click', () => {
-            document.getElementById('cartSidebar').style.transform = 'translateX(100%)';
-        });
+        document.getElementById('cartIconBtn').onclick = () => { document.getElementById('cartSidebar').style.transform = 'translateX(0)'; updateCartUI(); };
+        document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartSidebar').style.transform = 'translateX(100%)';
+        document.getElementById('wishlistIcon').onclick = () => { document.getElementById('wishlistSidebar').style.transform = 'translateX(0)'; updateWishlistUI(); };
+        document.getElementById('closeWishlistBtn').onclick = () => document.getElementById('wishlistSidebar').style.transform = 'translateX(100%)';
+        document.getElementById('sortSelect').onchange = (e) => { currentSort = e.target.value; renderProducts(); };
+        document.getElementById('loadMoreBtn').onclick = () => { displayCount += 4; renderProducts(); };
+        document.getElementById('checkoutBtn').onclick = () => { if(cart.length) { showToast('🛍️ Order placed! Thank you for shopping with First Class Unique.'); cart = []; saveCart(); } else showToast('Cart is empty', true); };
+        document.getElementById('newsletterBtn').onclick = () => { const email = document.getElementById('newsletterEmail').value; if(email) { showToast('🎉 Welcome! Check your inbox for 15% off'); document.getElementById('newsletterEmail').value = ''; } else showToast('Please enter an email', true); };
+        document.getElementById('searchIcon').onclick = () => showToast('🔍 Search: Type to find bags, shoes, watches, and more!');
+        document.getElementById('mobileMenuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
         
-        document.getElementById('wishlistIcon').addEventListener('click', () => {
-            document.getElementById('wishlistSidebar').style.transform = 'translateX(0)';
-            updateWishlistUI();
-        });
-        document.getElementById('closeWishlistBtn').addEventListener('click', () => {
-            document.getElementById('wishlistSidebar').style.transform = 'translateX(100%)';
-        });
-        
-        document.getElementById('heroShopBtn').addEventListener('click', () => {
-            document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
-        });
-        
-        document.getElementById('searchIcon').addEventListener('click', () => {
-            document.getElementById('searchModal').classList.remove('hidden');
-            document.getElementById('searchModal').classList.add('flex');
-        });
-        document.getElementById('closeSearchBtn').addEventListener('click', () => {
-            document.getElementById('searchModal').classList.add('hidden');
-            document.getElementById('searchModal').classList.remove('flex');
-        });
-        document.getElementById('globalSearchInput').addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase();
-            const results = products.filter(p => p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query));
-            const resultsDiv = document.getElementById('globalSearchResults');
-            if (!query || results.length === 0) {
-                resultsDiv.innerHTML = '<p class="text-gray-500 text-center text-readable">No results found</p>';
-            } else {
-                resultsDiv.innerHTML = results.map(p => `
-                    <div class="flex gap-3 p-3 glass-card rounded-xl cursor-pointer hover:bg-white/5" onclick="window.quickView(${p.id}); document.getElementById('searchModal').classList.add('hidden');">
-                        <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
-                            <img src="${p.image}" class="w-full h-full object-cover">
-                        </div>
-                        <div>
-                            <p class="font-semibold text-readable">${p.name}</p>
-                            <p class="text-sm text-[#c6a27a] text-readable">${p.brand}</p>
-                            <p class="text-sm text-readable">$${p.price}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
-        });
-        
-        document.querySelectorAll('.category-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const cat = card.dataset.cat;
-                currentFilter = cat;
-                displayCount = 8;
-                renderProducts();
-                document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    if (b.dataset.filter === cat) {
-                        b.classList.remove('bg-white/5');
-                        b.classList.add('bg-[#c6a27a]', 'text-black');
-                    } else {
-                        b.classList.add('bg-white/5');
-                        b.classList.remove('bg-[#c6a27a]', 'text-black');
-                    }
-                });
-            });
-        });
+        // Payment input formatting
+        document.getElementById('cardNumber').addEventListener('input', function() { formatCardNumber(this); });
+        document.getElementById('expiryDate').addEventListener('input', function() { formatExpiryDate(this); });
+        document.getElementById('cvv').addEventListener('input', function() { formatCVV(this); });
         
         document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-[#c6a27a]', 'text-black');
-                    b.classList.add('bg-white/5', 'text-white');
-                });
-                btn.classList.remove('bg-white/5');
-                btn.classList.add('bg-[#c6a27a]', 'text-black');
+            btn.onclick = () => {
+                document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('bg-gold', 'text-ebony'); b.classList.add('bg-white/5', 'text-cream'); });
+                btn.classList.remove('bg-white/5'); btn.classList.add('bg-gold', 'text-ebony');
                 currentFilter = btn.dataset.filter;
                 displayCount = 8;
                 renderProducts();
-            });
+            };
         });
         
-        document.getElementById('sortSelect').addEventListener('change', (e) => {
-            currentSort = e.target.value;
-            renderProducts();
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.onclick = () => {
+                currentFilter = card.dataset.cat;
+                displayCount = 8;
+                renderProducts();
+                scrollToSection('products');
+            };
         });
         
-        document.getElementById('filterToggle').addEventListener('click', () => {
-            document.getElementById('filterPanel').classList.toggle('hidden');
-        });
-        
-        document.getElementById('priceRange').addEventListener('input', (e) => {
-            const val = parseInt(e.target.value);
-            document.getElementById('priceValue').innerText = val;
-            priceRange.max = val;
-        });
-        
-        document.querySelectorAll('.rating-filter').forEach(cb => {
-            cb.addEventListener('change', (e) => {
-                if (e.target.checked) ratingFilter.push(parseInt(e.target.value));
-                else ratingFilter = ratingFilter.filter(v => v !== parseInt(e.target.value));
-            });
-        });
-        
-        document.getElementById('inStockOnly').addEventListener('change', (e) => inStockOnly = e.target.checked);
-        document.getElementById('brandFilter').addEventListener('change', (e) => brandFilter = e.target.value);
-        document.getElementById('applyFilters').addEventListener('click', () => {
-            renderProducts();
-            document.getElementById('filterPanel').classList.add('hidden');
-        });
-        
-        document.getElementById('loadMoreBtn').addEventListener('click', () => {
-            displayCount += 4;
-            renderProducts();
-        });
-        
-        document.getElementById('applyCouponBtn').addEventListener('click', () => {
-            const code = document.getElementById('couponCode').value;
-            if (code.toUpperCase() === 'WELCOME20') {
-                discountPercent = 20;
-                couponApplied = true;
-                showToast('🎉 20% discount applied!');
-                updateCartUI();
-            } else if (code.toUpperCase() === 'LUXURY15') {
-                discountPercent = 15;
-                couponApplied = true;
-                showToast('🎉 15% discount applied!');
-                updateCartUI();
-            } else {
-                showToast('Invalid coupon code', true);
-            }
-        });
-        
-        document.getElementById('checkoutBtn').addEventListener('click', () => {
-            if (cart.length === 0) {
-                showToast('Your cart is empty', true);
-                return;
-            }
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const total = couponApplied ? subtotal * (1 - discountPercent/100) : subtotal;
-            showToast(`🛍️ Order placed! Total: $${total.toFixed(2)}`);
-            cart = [];
-            saveCart();
-        });
-        
-        document.getElementById('newsletterBtn').addEventListener('click', () => {
-            const email = document.getElementById('newsletterEmail').value;
-            if (email) {
-                showToast('🎉 Welcome! Check your inbox for 15% off');
-                document.getElementById('newsletterEmail').value = '';
-            }
-        });
-        
-        document.getElementById('modalBackdrop')?.addEventListener('click', () => {
-            document.getElementById('quickViewModal').classList.add('hidden');
-            document.getElementById('quickViewModal').classList.remove('flex');
-        });
-        document.getElementById('closeModalBtn')?.addEventListener('click', () => {
-            document.getElementById('quickViewModal').classList.add('hidden');
-            document.getElementById('quickViewModal').classList.remove('flex');
-        });
+        document.getElementById('paymentModal').onclick = (e) => { if(e.target === document.getElementById('paymentModal')) closePaymentModal(); };
+        document.getElementById('loginRegisterModal').onclick = (e) => { if(e.target === document.getElementById('loginRegisterModal')) closeLoginModal(); };
     }
-    
+
+    function animateNumber(id, target) {
+        let el = document.getElementById(id), current = 0;
+        let interval = setInterval(() => { if (current < target) { current += Math.ceil(target/50); el.innerText = Math.min(current, target); } else clearInterval(interval); }, 30);
+    }
+
     window.addEventListener('scroll', () => {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const scrolled = (winScroll / height) * 100;
         document.getElementById('progressBar').style.width = scrolled + '%';
-        
-        const navbar = document.getElementById('navbar');
-        if (window.scrollY > 100) {
-            navbar.classList.add('bg-black/90', 'backdrop-blur-xl');
-        } else {
-            navbar.classList.remove('bg-black/90', 'backdrop-blur-xl');
-        }
     });
-    
-    window.addToCart = addToCart;
-    window.removeFromCart = removeFromCart;
-    window.updateQuantity = updateQuantity;
-    window.toggleWishlist = toggleWishlist;
-    window.quickView = quickView;
-    
-    setTimeout(() => {
-        document.getElementById('loadingOverlay').style.opacity = '0';
-        setTimeout(() => {
-            document.getElementById('loadingOverlay').style.display = 'none';
-        }, 800);
-    }, 1500);
-    
-    initAnimations();
-    initMagneticButtons();
-    initCustomCursor();
+
+    setTimeout(() => { document.getElementById('loadingOverlay').style.opacity = '0'; setTimeout(() => document.getElementById('loadingOverlay').style.display = 'none', 800); }, 1200);
+    animateNumber('stat1', 500); animateNumber('stat2', 24); animateNumber('stat3', 15);
     initEventListeners();
     renderProducts();
     updateCartUI();
     updateWishlistUI();
-    renderRecentlyViewed();
     document.getElementById('wishlistBadge').innerText = wishlist.length;
     document.getElementById('wishlistBadge').classList.toggle('hidden', wishlist.length === 0);
-    
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    `;
-    document.head.appendChild(style);
+    updateUserUI();
 </script>
 </body>
 </html>
