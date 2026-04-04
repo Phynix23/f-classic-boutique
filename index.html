@@ -4,1028 +4,1547 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>First Class Unique | Where Fashion Meets Comfort — Lagos</title>
-    
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #12100e;
-            color: #f5efe6;
-            overflow-x: hidden;
-        }
-        
-        .font-serif {
-            font-family: 'Cormorant Garamond', serif;
-        }
-        
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
         :root {
             --gold: #c6a15b;
             --gold-light: #dbbf7a;
             --gold-dark: #a07e48;
             --cream: #f5efe6;
             --ebony: #12100e;
-            --stone: #cbc3b5;
+            --ebony-2: #1a1714;
+            --stone: #9e9488;
+            --nav-height: 72px;
         }
-        
-        .text-gold { color: var(--gold); }
-        .bg-gold { background: var(--gold); }
-        .border-gold { border-color: var(--gold); }
-        .hover-bg-gold:hover { background: var(--gold); }
-        .hover-text-gold:hover { color: var(--gold); }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--ebony);
+            color: var(--cream);
+            overflow-x: hidden;
         }
-        
-        .glass {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(198, 161, 91, 0.2);
-        }
-        
-        .glass-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(198, 161, 91, 0.2);
-            transition: all 0.4s ease;
-        }
-        
-        .glass-card:hover {
-            border-color: rgba(198, 161, 91, 0.5);
-            transform: translateY(-5px);
-        }
-        
-        .product-img-zone {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-        }
-        
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--gold), var(--gold-light));
-            z-index: 10000;
-            transition: width 0.2s;
-        }
-        
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #1a1714; }
+
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--ebony-2); }
         ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
-        
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            right: 20px;
-            background: var(--gold);
-            color: #12100e;
-            padding: 14px 20px;
-            border-radius: 50px;
-            font-weight: 600;
-            z-index: 10000;
-            transform: translateY(100px);
-            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            text-align: center;
-            max-width: 400px;
-            margin: 0 auto;
+
+        /* ============ PROGRESS BAR ============ */
+        #progressBar {
+            position: fixed; top: 0; left: 0; width: 0%; height: 2px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+            z-index: 99999; transition: width 0.15s ease;
         }
-        
-        @media (min-width: 640px) {
-            .toast {
-                left: auto;
-                right: 30px;
-                bottom: 30px;
-                margin: 0;
-            }
+
+        /* ============ GRADIENT TEXT ============ */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-        
-        .toast.show {
-            transform: translateY(0);
+
+        /* ============ GLASS ============ */
+        .glass {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(198,161,91,0.18);
         }
-        
-        .loading-overlay {
-            position: fixed;
-            inset: 0;
-            background: #12100e;
-            z-index: 100000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.8s;
+
+        /* ============ NAVBAR ============ */
+        #navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: var(--nav-height);
+            z-index: 9000;
+            transition: background 0.4s ease, box-shadow 0.4s ease, height 0.3s ease;
         }
-        
-        .loader {
-            width: 60px;
+        #navbar.scrolled {
+            background: rgba(18,16,14,0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 1px 0 rgba(198,161,91,0.15);
             height: 60px;
-            border: 3px solid rgba(198, 161, 91, 0.3);
+        }
+        #navbar-inner {
+            max-width: 1280px; margin: 0 auto;
+            height: 100%; display: flex; align-items: center;
+            padding: 0 20px; gap: 32px;
+        }
+
+        /* Logo */
+        .nav-logo { flex-shrink: 0; cursor: pointer; }
+        .nav-logo-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; }
+        .nav-logo-sub { font-size: 9px; letter-spacing: 2px; color: var(--gold); margin-top: 2px; text-transform: uppercase; }
+
+        /* Desktop Nav Links */
+        .nav-links {
+            display: flex; align-items: center; gap: 4px;
+            flex: 1; justify-content: center;
+        }
+        .nav-link {
+            position: relative; padding: 8px 14px;
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: rgba(245,239,230,0.75); cursor: pointer;
+            border-radius: 50px; transition: all 0.25s ease;
+            white-space: nowrap; border: none; background: none;
+        }
+        .nav-link:hover { color: var(--cream); background: rgba(255,255,255,0.06); }
+        .nav-link.active { color: var(--gold); }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 4px; left: 50%; right: 50%;
+            height: 1px; background: var(--gold);
+            transition: left 0.3s ease, right 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { left: 16px; right: 16px; }
+
+        /* Search Bar in Nav */
+        .nav-search-wrap {
+            position: relative; flex-shrink: 0;
+            transition: all 0.35s ease;
+        }
+        .nav-search-input {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(198,161,91,0.2);
+            border-radius: 50px;
+            padding: 8px 16px 8px 36px;
+            font-size: 12px; color: var(--cream);
+            width: 180px; outline: none;
+            transition: all 0.35s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .nav-search-input::placeholder { color: var(--stone); }
+        .nav-search-input:focus {
+            width: 220px;
+            border-color: rgba(198,161,91,0.5);
+            background: rgba(255,255,255,0.09);
+        }
+        .nav-search-icon {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            color: var(--stone); font-size: 12px; pointer-events: none;
+        }
+
+        /* Nav Actions */
+        .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+        .nav-icon-btn {
+            position: relative; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; background: none; border: none;
+            color: rgba(245,239,230,0.75); cursor: pointer;
+            transition: all 0.25s ease; font-size: 15px;
+        }
+        .nav-icon-btn:hover { background: rgba(255,255,255,0.07); color: var(--cream); }
+
+        .nav-badge {
+            position: absolute; top: 4px; right: 4px;
+            min-width: 16px; height: 16px; padding: 0 3px;
+            background: var(--gold); color: var(--ebony);
+            font-size: 9px; font-weight: 700;
+            border-radius: 50px; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-user-btn {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+            border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; color: var(--ebony);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .nav-user-btn:hover { transform: scale(1.08); box-shadow: 0 0 0 3px rgba(198,161,91,0.3); }
+
+        /* User Dropdown */
+        .user-dropdown {
+            position: absolute; right: 0; top: calc(100% + 10px);
+            width: 220px; background: var(--ebony-2);
+            border: 1px solid rgba(198,161,91,0.25);
+            border-radius: 16px; overflow: hidden;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+            opacity: 0; visibility: hidden; transform: translateY(-8px);
+            transition: all 0.25s ease; z-index: 100;
+        }
+        .user-wrap:hover .user-dropdown,
+        .user-wrap.open .user-dropdown {
+            opacity: 1; visibility: visible; transform: translateY(0);
+        }
+        .user-wrap { position: relative; }
+        .dropdown-header { padding: 14px 16px; border-bottom: 1px solid rgba(198,161,91,0.12); }
+        .dropdown-item {
+            width: 100%; padding: 12px 16px; background: none; border: none;
+            text-align: left; font-size: 13px; color: var(--cream);
+            cursor: pointer; transition: background 0.2s;
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .dropdown-item:hover { background: rgba(198,161,91,0.1); color: var(--gold); }
+        .dropdown-item i { width: 16px; color: var(--stone); font-size: 12px; }
+
+        /* ============ MOBILE MENU TOGGLE ============ */
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            width: 40px; height: 40px; align-items: center; justify-content: center;
+            background: none; border: none; cursor: pointer; padding: 0;
+            border-radius: 50%; transition: background 0.2s;
+        }
+        .hamburger:hover { background: rgba(255,255,255,0.07); }
+        .ham-line {
+            width: 22px; height: 1.5px; background: var(--cream);
+            border-radius: 2px; transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-origin: center;
+        }
+        .hamburger.open .ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .hamburger.open .ham-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger.open .ham-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* ============ MOBILE DRAWER ============ */
+        #mobileDrawer {
+            position: fixed; top: 0; right: -100%;
+            width: min(340px, 100vw); height: 100vh;
+            background: var(--ebony-2);
+            border-left: 1px solid rgba(198,161,91,0.15);
+            z-index: 8999;
+            transition: right 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex; flex-direction: column;
+            overflow-y: auto;
+        }
+        #mobileDrawer.open { right: 0; }
+        #drawerOverlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+            z-index: 8998; opacity: 0; visibility: hidden;
+            transition: all 0.35s ease;
+            backdrop-filter: blur(4px);
+        }
+        #drawerOverlay.open { opacity: 1; visibility: visible; }
+
+        .drawer-header {
+            padding: 20px; border-bottom: 1px solid rgba(198,161,91,0.12);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-shrink: 0;
+        }
+        .drawer-close {
+            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; background: rgba(255,255,255,0.05);
+            border: none; color: var(--cream); cursor: pointer; font-size: 18px;
+            transition: background 0.2s; flex-shrink: 0;
+        }
+        .drawer-close:hover { background: rgba(198,161,91,0.15); color: var(--gold); }
+
+        .drawer-search {
+            padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .drawer-search-input {
+            width: 100%; padding: 11px 16px 11px 38px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(198,161,91,0.2);
+            border-radius: 50px; color: var(--cream);
+            font-size: 13px; outline: none;
+            font-family: 'DM Sans', sans-serif;
+            transition: border-color 0.25s;
+        }
+        .drawer-search-input:focus { border-color: var(--gold); }
+        .drawer-search-wrap { position: relative; }
+        .drawer-search-icon {
+            position: absolute; left: 13px; top: 50%;
+            transform: translateY(-50%); color: var(--stone); font-size: 12px;
+        }
+
+        .drawer-nav { padding: 12px 12px; flex: 1; }
+        .drawer-nav-item {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 16px; border-radius: 12px;
+            background: none; border: none; color: var(--cream);
+            font-size: 14px; font-weight: 500; cursor: pointer;
+            transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+            text-align: left;
+        }
+        .drawer-nav-item:hover { background: rgba(255,255,255,0.05); color: var(--gold); }
+        .drawer-nav-item i.arrow { font-size: 10px; color: var(--stone); }
+
+        .drawer-categories {
+            padding: 0 12px 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .drawer-cat-title { font-size: 10px; letter-spacing: 2px; color: var(--stone); padding: 16px 4px 8px; text-transform: uppercase; }
+        .drawer-cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .drawer-cat-btn {
+            padding: 12px; border-radius: 10px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(198,161,91,0.1);
+            color: var(--cream); font-size: 12px; cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+        }
+        .drawer-cat-btn:hover { background: rgba(198,161,91,0.1); border-color: var(--gold); color: var(--gold); }
+        .drawer-cat-btn i { color: var(--gold); font-size: 13px; width: 16px; }
+
+        .drawer-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(198,161,91,0.12);
+            flex-shrink: 0;
+        }
+        .drawer-actions { display: flex; gap: 10px; margin-bottom: 16px; }
+        .drawer-action-btn {
+            flex: 1; padding: 11px; border-radius: 50px;
+            font-size: 12px; font-weight: 600; cursor: pointer;
+            transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn-gold { background: var(--gold); color: var(--ebony); border: none; }
+        .btn-gold:hover { background: var(--gold-light); }
+        .btn-outline { background: none; border: 1px solid rgba(198,161,91,0.3); color: var(--cream); }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .drawer-social { display: flex; align-items: center; gap: 16px; }
+        .drawer-social a { color: var(--stone); font-size: 18px; transition: color 0.2s; }
+        .drawer-social a:hover { color: var(--gold); }
+
+        /* ============ LOADING ============ */
+        #loadingOverlay {
+            position: fixed; inset: 0; background: var(--ebony);
+            z-index: 99999; display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+        .loader-ring {
+            width: 56px; height: 56px;
+            border: 2px solid rgba(198,161,91,0.15);
             border-top-color: var(--gold);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ============ TOAST ============ */
+        #toast {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: var(--gold); color: var(--ebony);
+            padding: 12px 24px; border-radius: 50px;
+            font-size: 13px; font-weight: 600;
+            z-index: 99998; white-space: nowrap;
+            transition: transform 0.35s cubic-bezier(0.68,-0.55,0.265,1.55);
+            box-shadow: 0 8px 30px rgba(198,161,91,0.3);
+            max-width: calc(100vw - 40px);
+            text-align: center; white-space: normal;
         }
-        
-        .location-badge {
-            background: rgba(198, 161, 91, 0.12);
+        #toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ============ HERO ============ */
+        #hero {
+            position: relative; height: 100svh; min-height: 600px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+        }
+        .hero-bg img {
+            width: 100%; height: 100%; object-fit: cover;
+            transform: scale(1.08);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(18,16,14,0.55) 0%, rgba(18,16,14,0.35) 40%, rgba(18,16,14,0.75) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 20px; max-width: 900px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 20px; border-radius: 50px;
+            font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--cream); margin-bottom: 24px;
+        }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 10vw, 110px); font-weight: 700; line-height: 0.95; margin-bottom: 16px; }
+        .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3.5vw, 32px); font-style: italic; color: var(--gold); margin-bottom: 16px; }
+        .hero-desc { font-size: clamp(14px, 2vw, 17px); color: rgba(245,239,230,0.65); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .btn-primary {
+            padding: 14px 32px; background: var(--gold); color: var(--ebony);
+            border-radius: 50px; font-size: 13px; font-weight: 600;
+            border: none; cursor: pointer;
+            transition: all 0.3s ease; letter-spacing: 0.5px;
+        }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(198,161,91,0.35); }
+        .btn-ghost {
+            padding: 14px 32px; background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(198,161,91,0.35); color: var(--cream);
+            border-radius: 50px; font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-ghost:hover { background: rgba(198,161,91,0.12); border-color: var(--gold); }
+
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 56px; }
+        .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; }
+        .hero-stat-label { font-size: 9px; letter-spacing: 2px; color: var(--stone); text-transform: uppercase; margin-top: 4px; }
+
+        /* ============ CATEGORIES STRIP ============ */
+        #categories { max-width: 1280px; margin: 0 auto; padding: 0 20px; margin-top: -48px; position: relative; z-index: 3; }
+        .categories-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+        .cat-card {
+            background: rgba(26,23,20,0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(198,161,91,0.15);
+            border-radius: 16px; padding: 20px 12px;
+            text-align: center; cursor: pointer;
+            transition: all 0.35s ease;
+        }
+        .cat-card:hover { border-color: rgba(198,161,91,0.45); transform: translateY(-6px); background: rgba(30,27,23,0.98); }
+        .cat-card i { font-size: 24px; color: var(--gold); display: block; margin-bottom: 8px; }
+        .cat-card span { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; color: var(--cream); }
+
+        /* ============ SECTION WRAPPER ============ */
+        .section-wrap { max-width: 1280px; margin: 0 auto; padding: 80px 20px; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 12px;
+        }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--cream); margin-bottom: 8px; }
+        .section-sub { font-size: 14px; color: var(--stone); }
+
+        /* ============ FILTER BAR ============ */
+        .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; padding: 16px 20px; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); }
+        .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .filter-chip {
+            padding: 7px 18px; border-radius: 50px; font-size: 11px; font-weight: 500;
+            cursor: pointer; transition: all 0.25s; border: 1px solid transparent;
+            letter-spacing: 0.3px;
+        }
+        .filter-chip.active { background: var(--gold); color: var(--ebony); border-color: var(--gold); }
+        .filter-chip:not(.active) { background: rgba(255,255,255,0.04); color: rgba(245,239,230,0.65); border-color: rgba(255,255,255,0.08); }
+        .filter-chip:not(.active):hover { background: rgba(255,255,255,0.08); color: var(--cream); border-color: rgba(198,161,91,0.25); }
+        .sort-select {
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px; padding: 8px 16px; font-size: 11px;
+            color: var(--stone); outline: none; cursor: pointer;
+            font-family: 'DM Sans', sans-serif; transition: border-color 0.25s;
+        }
+        .sort-select:focus { border-color: var(--gold); }
+
+        /* ============ PRODUCT CARDS ============ */
+        #productsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+
+        .product-card {
+            background: rgba(26,23,20,0.8);
+            border: 1px solid rgba(198,161,91,0.1);
+            border-radius: 20px; overflow: hidden;
+            cursor: pointer; transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+        }
+        .product-card:hover { border-color: rgba(198,161,91,0.35); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+
+        .product-img-wrap { position: relative; aspect-ratio: 4/5; overflow: hidden; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .product-card:hover .product-img-wrap img { transform: scale(1.08); }
+
+        .product-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: rgba(18,16,14,0.85); backdrop-filter: blur(8px); border-radius: 50px; font-size: 9px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+        .wishlist-btn {
+            position: absolute; top: 12px; right: 12px;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(18,16,14,0.7); backdrop-filter: blur(8px);
+            border: 1px solid rgba(198,161,91,0.2);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.25s; font-size: 13px; color: var(--cream);
+        }
+        .wishlist-btn:hover, .wishlist-btn.active { background: rgba(198,161,91,0.15); border-color: var(--gold); color: var(--gold); }
+        .wishlist-btn.active { color: var(--gold); }
+
+        .product-overlay {
+            position: absolute; inset: 0;
+            background: rgba(18,16,14,0.65);
+            display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; gap: 8px;
+            opacity: 0; transition: opacity 0.35s ease;
+        }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .overlay-btn {
+            padding: 9px 18px; border-radius: 50px; font-size: 11px; font-weight: 600;
+            cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+        }
+
+        .product-info { padding: 16px 18px 18px; }
+        .product-brand { font-size: 9px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+        .product-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--cream); margin-bottom: 8px; line-height: 1.2; }
+        .product-price-row { display: flex; align-items: baseline; gap: 8px; }
+        .product-price { font-size: 18px; font-weight: 700; color: var(--cream); }
+        .product-original { font-size: 13px; color: var(--stone); text-decoration: line-through; }
+        .product-rating { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+        .rating-stars { color: var(--gold); font-size: 10px; }
+        .rating-count { font-size: 10px; color: var(--stone); }
+
+        /* ============ NEWSLETTER ============ */
+        #newsletter {
+            background: linear-gradient(135deg, rgba(198,161,91,0.06) 0%, rgba(160,126,72,0.03) 100%);
+            border-top: 1px solid rgba(198,161,91,0.1);
+            border-bottom: 1px solid rgba(198,161,91,0.1);
+        }
+        .newsletter-wrap { max-width: 600px; margin: 0 auto; text-align: center; padding: 80px 20px; }
+        .newsletter-input-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+        .newsletter-input {
+            flex: 1; min-width: 200px; padding: 13px 20px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(198,161,91,0.2);
+            border-radius: 50px; color: var(--cream); font-size: 13px;
+            outline: none; font-family: 'DM Sans', sans-serif; transition: border-color 0.25s;
+        }
+        .newsletter-input:focus { border-color: var(--gold); }
+        .newsletter-input::placeholder { color: var(--stone); }
+
+        /* ============ FOOTER ============ */
+        footer { padding: 56px 20px 24px; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        .footer-heading { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone); margin-bottom: 16px; }
+        .footer-link { display: block; font-size: 13px; color: rgba(245,239,230,0.6); margin-bottom: 10px; cursor: pointer; text-decoration: none; transition: color 0.2s; }
+        .footer-link:hover { color: var(--gold); }
+        .footer-social { display: flex; gap: 12px; margin-top: 16px; }
+        .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: var(--stone); font-size: 14px; transition: all 0.25s; }
+        .footer-social a:hover { background: rgba(198,161,91,0.12); border-color: var(--gold); color: var(--gold); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap-12px; gap: 12px; }
+        .footer-copy { font-size: 11px; color: var(--stone); }
+        .payment-icons { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .pay-icon { font-size: 24px; color: var(--stone); cursor: pointer; transition: color 0.2s; }
+        .pay-icon:hover { color: var(--gold); }
+
+        /* ============ SIDEBARS ============ */
+        .sidebar {
+            position: fixed; top: 0; right: -100%; width: min(480px, 100vw); height: 100vh;
+            background: var(--ebony-2); z-index: 9500;
+            transition: right 0.45s cubic-bezier(0.23,1,0.32,1);
+            display: flex; flex-direction: column;
+            border-left: 1px solid rgba(198,161,91,0.15);
+        }
+        .sidebar.open { right: 0; }
+        .sidebar-header { padding: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .sidebar-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; }
+        .sidebar-close { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); border: none; color: var(--cream); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .sidebar-close:hover { background: rgba(198,161,91,0.15); color: var(--gold); }
+        .sidebar-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+        .sidebar-footer { padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
+
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+            z-index: 9499; opacity: 0; visibility: hidden;
+            backdrop-filter: blur(4px); transition: all 0.35s;
+        }
+        .sidebar-overlay.open { opacity: 1; visibility: visible; }
+
+        .cart-item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .cart-item-img { width: 72px; height: 72px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+        .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-brand { font-size: 9px; letter-spacing: 1.5px; color: var(--gold); }
+        .cart-item-name { font-size: 14px; font-weight: 500; margin: 2px 0 4px; }
+        .cart-item-price { font-size: 15px; font-weight: 700; }
+        .qty-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+        .qty-btn { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.07); border: none; color: var(--cream); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .qty-btn:hover { background: rgba(198,161,91,0.15); color: var(--gold); }
+        .qty-num { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+        .cart-remove { margin-left: auto; font-size: 12px; color: var(--stone); cursor: pointer; transition: color 0.2s; background: none; border: none; }
+        .cart-remove:hover { color: #ef4444; }
+
+        .cart-total-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--stone); margin-bottom: 8px; }
+        .cart-grand { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 8px; }
+
+        /* ============ MODALS ============ */
+        .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9998; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-bg.open { display: flex; }
+        .modal-box { background: var(--ebony-2); border-radius: 24px; max-width: 480px; width: 100%; padding: 28px; border: 1px solid rgba(198,161,91,0.25); animation: modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes modalPop { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; }
+        .modal-close { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); border: none; color: var(--cream); cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .modal-close:hover { background: rgba(198,161,91,0.15); color: var(--gold); }
+
+        .form-group { margin-bottom: 16px; }
+        .form-label { display: block; font-size: 11px; letter-spacing: 0.5px; color: var(--stone); margin-bottom: 8px; }
+        .form-input {
+            width: 100%; padding: 12px 16px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(198,161,91,0.2);
+            border-radius: 12px; color: var(--cream); font-size: 14px; outline: none;
+            font-family: 'DM Sans', sans-serif; transition: all 0.25s;
+        }
+        .form-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.07); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .card-brands { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .card-brands i { font-size: 28px; color: var(--stone); }
+        .card-brands span { font-size: 14px; font-weight: 700; color: var(--gold); }
+        .form-hint { font-size: 11px; color: var(--stone); display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; }
+
+        .tab-row { display: flex; gap: 0; margin-bottom: 24px; background: rgba(255,255,255,0.04); border-radius: 12px; padding: 4px; }
+        .tab-btn { flex: 1; padding: 10px; border-radius: 8px; background: none; border: none; color: var(--stone); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif; }
+        .tab-btn.active { background: var(--gold); color: var(--ebony); }
+        .tab-form { display: none; }
+        .tab-form.active { display: block; }
+
+        /* ============ SCROLL INDICATOR ============ */
+        .scroll-indicator { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); cursor: pointer; z-index: 2; animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-8px); } }
+        .scroll-dot { width: 24px; height: 38px; border: 1.5px solid rgba(198,161,91,0.4); border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; }
+        .scroll-dot::after { content: ''; width: 4px; height: 8px; background: var(--gold); border-radius: 2px; animation: scrollPulse 1.5s ease-in-out infinite; }
+        @keyframes scrollPulse { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 0.3; transform: translateY(6px); } }
+
+        /* ============ LOCATION PILL ============ */
+        .location-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 18px; border-radius: 50px; cursor: pointer;
+            font-size: 12px; color: var(--cream); margin-top: 16px;
             border-left: 3px solid var(--gold);
+            background: rgba(198,161,91,0.08);
+            transition: background 0.25s;
         }
-        
-        @media (max-width: 640px) {
-            .product-img-zone { aspect-ratio: 1 / 1; }
+        .location-pill:hover { background: rgba(198,161,91,0.14); }
+
+        /* ============ LOAD MORE ============ */
+        .load-more-wrap { text-align: center; margin-top: 40px; }
+        .btn-outline-gold {
+            padding: 13px 36px; background: none;
+            border: 1px solid rgba(198,161,91,0.35); color: var(--cream);
+            border-radius: 50px; font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: all 0.3s; font-family: 'DM Sans', sans-serif;
         }
-        
-        /* Modal styles */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.95);
-            z-index: 20000;
-            align-items: center;
-            justify-content: center;
+        .btn-outline-gold:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1024px) {
+            .nav-search-wrap { display: none; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
         }
-        
-        .modal.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: #1a1714;
-            border-radius: 24px;
-            max-width: 500px;
-            width: 90%;
-            padding: 24px;
-            border: 1px solid var(--gold);
-            animation: modalPop 0.3s ease;
-        }
-        
-        @keyframes modalPop {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        
-        .payment-option {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(198,161,91,0.3);
-            transition: all 0.3s ease;
-        }
-        
-        .payment-option:hover {
-            background: rgba(198,161,91,0.15);
-            border-color: var(--gold);
-            transform: scale(1.02);
-        }
-        
-        .mobile-menu-btn {
-            display: none;
-        }
-        
         @media (max-width: 768px) {
-            .desktop-menu { display: none; }
-            .mobile-menu-btn { display: block; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-icon-btn { width: 36px; height: 36px; font-size: 14px; }
+            .categories-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-stats { gap: 24px; }
+            .hero-stat-num { font-size: 28px; }
+            #productsGrid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+            .product-info { padding: 12px 14px 14px; }
+            .product-name { font-size: 15px; }
+            .product-price { font-size: 15px; }
         }
-        
-        button, .category-card, .filter-btn, [onclick] {
-            cursor: pointer;
-            min-height: 44px;
-        }
-        
-        /* User dropdown */
-        .user-dropdown {
-            position: absolute;
-            right: 0;
-            top: 100%;
-            margin-top: 8px;
-            width: 200px;
-            background: #1a1714;
-            border: 1px solid rgba(198, 161, 91, 0.3);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            z-index: 1000;
-            display: none;
-        }
-        
-        .user-dropdown.show {
-            display: block;
-        }
-        
-        .user-container {
-            position: relative;
-        }
-        
-        .user-container:hover .user-dropdown {
-            display: block;
-        }
-        
-        /* Payment input styling */
-        .payment-input {
-            letter-spacing: 0.5px;
-        }
-        .payment-input:focus {
-            outline: none;
-            border-color: var(--gold);
+        @media (max-width: 480px) {
+            :root { --nav-height: 60px; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .hero-btns button { width: 100%; max-width: 280px; }
+            .categories-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .cat-card { padding: 14px 8px; border-radius: 12px; }
+            .cat-card i { font-size: 20px; }
+            .cat-card span { font-size: 10px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; align-items: flex-start; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-stats { gap: 16px; }
         }
     </style>
 </head>
 <body>
 
-<!-- Loading Overlay -->
-<div id="loadingOverlay" class="loading-overlay">
-    <div class="text-center">
-        <div class="loader mx-auto mb-4"></div>
-        <p class="text-gold text-sm tracking-wider">FIRST CLASS UNIQUE</p>
-        <p class="text-xs text-stone mt-2">where fashion meets comfort</p>
+<!-- Progress Bar -->
+<div id="progressBar"></div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Loading -->
+<div id="loadingOverlay">
+    <div style="text-align:center">
+        <div class="loader-ring" style="margin:0 auto 16px"></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);font-weight:600">FIRST CLASS UNIQUE</div>
+        <div style="font-size:10px;letter-spacing:2px;color:var(--stone);margin-top:4px">where fashion meets comfort</div>
     </div>
 </div>
 
-<!-- Progress Bar -->
-<div class="progress-bar" id="progressBar"></div>
-
-<!-- Toast -->
-<div id="toast" class="toast"></div>
-
-<!-- Navigation -->
-<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-ebony/80 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-3 md:py-4">
-            <div class="cursor-pointer" onclick="scrollToTop()">
-                <div class="text-xl md:text-2xl lg:text-3xl font-serif font-bold tracking-tight text-cream">
-                    FIRST CLASS <span class="gradient-text">UNIQUE</span>
-                </div>
-                <div class="text-[10px] md:text-xs tracking-wider text-gold mt-0.5">where fashion meets comfort</div>
-            </div>
-            
-            <div class="hidden md:flex space-x-6 lg:space-x-10 desktop-menu">
-                <a href="#" onclick="scrollToSection('hero'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Home</a>
-                <a href="#" onclick="scrollToSection('products'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Shop</a>
-                <a href="#" onclick="scrollToSection('products'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Collections</a>
-                <a href="#" onclick="showToast('✨ Unisex collection — pieces designed for everyone'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Unisex Edit</a>
-                <a href="#" onclick="showToast('📞 Our concierge is available 24/7. Call +234 800 123 4567'); return false;" class="animated-underline text-xs lg:text-sm uppercase tracking-wider text-cream">Concierge</a>
-            </div>
-            
-            <button class="mobile-menu-btn text-cream text-2xl" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <div class="flex items-center space-x-4 sm:space-x-5">
-                <i class="fas fa-search cursor-pointer hover:text-gold transition text-base sm:text-lg text-cream" id="searchIcon"></i>
-                <div class="relative">
-                    <i class="fas fa-heart cursor-pointer hover:text-gold transition text-base sm:text-lg text-cream" id="wishlistIcon"></i>
-                    <span id="wishlistBadge" class="absolute -top-2 -right-3 bg-gold text-ebony text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold hidden">0</span>
-                </div>
-                <div class="relative">
-                    <i class="fas fa-shopping-bag cursor-pointer hover:text-gold transition text-base sm:text-lg text-cream" id="cartIconBtn"></i>
-                    <span id="cartCountBadge" class="absolute -top-2 -right-3 bg-gold text-ebony text-xs rounded-full w-4 h-4 flex items-center justify-center font-bold">0</span>
-                </div>
-                
-                <div class="relative user-container">
-                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gold flex items-center justify-center cursor-pointer hover:scale-110 transition" id="userIconBtn">
-                        <i class="fas fa-user text-ebony text-xs sm:text-sm" id="userIcon"></i>
-                    </div>
-                    <div class="user-dropdown" id="userDropdown">
-                        <div id="userInfo" class="px-4 py-2 border-b border-gold/20 text-xs text-cream bg-ebony/95 rounded-t-xl"></div>
-                        <button id="loginMenuBtn" onclick="openLoginModal()" class="w-full text-left px-4 py-2 text-sm text-cream hover:bg-gold/20 transition rounded-b-xl">Login / Register</button>
-                        <button id="logoutMenuBtn" onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-cream hover:bg-gold/20 transition rounded-b-xl hidden">Logout</button>
-                    </div>
-                </div>
-            </div>
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+    <div id="navbar-inner">
+        <!-- Logo -->
+        <div class="nav-logo" onclick="scrollToSection('hero')">
+            <div class="nav-logo-title">FIRST CLASS <span class="gradient-text">UNIQUE</span></div>
+            <div class="nav-logo-sub">where fashion meets comfort</div>
         </div>
-    </div>
-    
-    <div id="mobileMenu" class="hidden md:hidden bg-ebony/95 backdrop-blur-lg border-t border-gold/20">
-        <div class="flex flex-col p-4 space-y-3">
-            <a href="#" onclick="scrollToSection('hero'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Home</a>
-            <a href="#" onclick="scrollToSection('products'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Shop</a>
-            <a href="#" onclick="scrollToSection('products'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Collections</a>
-            <a href="#" onclick="showToast('✨ Unisex collection — pieces designed for everyone'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Unisex Edit</a>
-            <a href="#" onclick="showToast('📞 Concierge: +234 800 123 4567'); toggleMobileMenu(); return false;" class="py-2 text-cream hover:text-gold transition">Concierge</a>
+
+        <!-- Desktop Links -->
+        <div class="nav-links">
+            <button class="nav-link active" onclick="scrollToSection('hero')">Home</button>
+            <button class="nav-link" onclick="scrollToSection('categories')">Collections</button>
+            <button class="nav-link" onclick="scrollToSection('products')">Shop</button>
+            <button class="nav-link" onclick="showToast('✨ Unisex pieces — designed for everyone')">Unisex Edit</button>
+            <button class="nav-link" onclick="showToast('📞 Concierge: +234 800 123 4567 — Available 24/7')">Concierge</button>
+            <button class="nav-link" onclick="showLocation()">Lagos</button>
+        </div>
+
+        <!-- Search (desktop) -->
+        <div class="nav-search-wrap">
+            <i class="fas fa-search nav-search-icon"></i>
+            <input type="text" class="nav-search-input" placeholder="Search pieces..." id="desktopSearchInput" oninput="handleSearch(this.value)">
+        </div>
+
+        <!-- Actions -->
+        <div class="nav-actions">
+            <!-- Mobile search -->
+            <button class="nav-icon-btn" id="mobileSearchBtn" onclick="toggleMobileSearch()" style="display:none">
+                <i class="fas fa-search"></i>
+            </button>
+            <!-- Wishlist -->
+            <button class="nav-icon-btn" onclick="openSidebar('wishlist')" title="Wishlist">
+                <i class="fas fa-heart"></i>
+                <span class="nav-badge" id="wishlistBadge" style="display:none">0</span>
+            </button>
+            <!-- Cart -->
+            <button class="nav-icon-btn" onclick="openSidebar('cart')" title="Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="nav-badge" id="cartBadge">0</span>
+            </button>
+            <!-- User -->
+            <div class="user-wrap" id="userWrap">
+                <button class="nav-user-btn" id="userBtn" onclick="toggleUserDropdown()">
+                    <i class="fas fa-user" id="userIcon"></i>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="dropdown-header" id="dropdownHeader">
+                        <div style="font-size:12px;color:var(--stone)">Not logged in</div>
+                        <div style="font-size:10px;color:var(--gold);margin-top:2px">Join First Class Circle</div>
+                    </div>
+                    <button class="dropdown-item" id="loginDropBtn" onclick="openAuthModal('login')">
+                        <i class="fas fa-sign-in-alt"></i> Login / Register
+                    </button>
+                    <button class="dropdown-item" onclick="showToast('👤 Profile coming soon!')">
+                        <i class="fas fa-user-circle"></i> My Profile
+                    </button>
+                    <button class="dropdown-item" onclick="showToast('📦 Order tracking coming soon!')">
+                        <i class="fas fa-box"></i> My Orders
+                    </button>
+                    <button class="dropdown-item" id="logoutDropBtn" onclick="logout()" style="display:none;color:#ef4444">
+                        <i class="fas fa-sign-out-alt" style="color:#ef4444"></i> Logout
+                    </button>
+                </div>
+            </div>
+            <!-- Hamburger -->
+            <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+                <span class="ham-line"></span>
+                <span class="ham-line"></span>
+                <span class="ham-line"></span>
+            </button>
         </div>
     </div>
 </nav>
 
-<!-- Hero Section -->
-<section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 z-0">
-        <div class="absolute inset-0 bg-gradient-to-b from-ebony/70 via-ebony/50 to-ebony/80 z-10"></div>
-        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&h=1080&fit=crop" class="w-full h-full object-cover" style="transform: scale(1.05);">
+<!-- Mobile Search Bar (drops below nav) -->
+<div id="mobileSearchBar" style="position:fixed;top:var(--nav-height);left:0;right:0;z-index:8990;padding:10px 16px;background:rgba(18,16,14,0.98);border-bottom:1px solid rgba(198,161,91,0.15);transform:translateY(-100%);transition:transform 0.3s ease;display:none">
+    <div style="position:relative">
+        <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--stone);font-size:13px"></i>
+        <input type="text" placeholder="Search pieces, brands, categories..." oninput="handleSearch(this.value)"
+            style="width:100%;padding:12px 16px 12px 40px;background:rgba(255,255,255,0.06);border:1px solid rgba(198,161,91,0.25);border-radius:50px;color:var(--cream);font-size:14px;outline:none;font-family:'DM Sans',sans-serif">
     </div>
-    
-    <div class="relative z-20 text-center px-4 max-w-5xl mx-auto">
-        <div class="inline-block glass px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm tracking-wider mb-4 sm:mb-6 text-cream">
-            <i class="fas fa-crown mr-2 text-gold"></i> UNISEX LUXURY — LAGOS, NIGERIA
+</div>
+
+<!-- ========== MOBILE DRAWER ========== -->
+<div id="drawerOverlay" onclick="toggleDrawer()"></div>
+<div id="mobileDrawer">
+    <div class="drawer-header">
+        <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--cream)">FIRST CLASS <span class="gradient-text">UNIQUE</span></div>
+            <div style="font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:2px">MENU</div>
         </div>
-        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-3 sm:mb-4 text-cream">
-            First Class <span class="gradient-text">Unique</span>
-        </h1>
-        <p class="text-xl sm:text-2xl md:text-3xl font-serif italic mb-4 sm:mb-6 text-gold">where fashion meets comfort</p>
-        <p class="text-base sm:text-lg md:text-xl text-stone mb-8 sm:mb-10 max-w-2xl mx-auto px-2">
-            Lagos' premier destination for sophisticated unisex style.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-            <button onclick="scrollToSection('products')" class="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 bg-gold text-ebony rounded-full font-semibold transition-all hover:bg-gold-light hover:scale-105">
-                Explore Collection <i class="fas fa-arrow-right ml-2"></i>
+        <button class="drawer-close" onclick="toggleDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="drawer-search">
+        <div class="drawer-search-wrap">
+            <i class="fas fa-search drawer-search-icon"></i>
+            <input type="text" class="drawer-search-input" placeholder="Search pieces..." oninput="handleSearch(this.value)">
+        </div>
+    </div>
+
+    <div class="drawer-nav">
+        <button class="drawer-nav-item" onclick="drawerNav('hero')">
+            <span><i class="fas fa-home" style="color:var(--gold);margin-right:12px;font-size:13px"></i> Home</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+        <button class="drawer-nav-item" onclick="drawerNav('categories')">
+            <span><i class="fas fa-th-large" style="color:var(--gold);margin-right:12px;font-size:13px"></i> Collections</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+        <button class="drawer-nav-item" onclick="drawerNav('products')">
+            <span><i class="fas fa-store" style="color:var(--gold);margin-right:12px;font-size:13px"></i> Shop All</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+        <button class="drawer-nav-item" onclick="showToastDrawer('✨ Unisex Edit — pieces designed for everyone')">
+            <span><i class="fas fa-venus-mars" style="color:var(--gold);margin-right:12px;font-size:13px"></i> Unisex Edit</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+        <button class="drawer-nav-item" onclick="showToastDrawer('📞 Concierge: +234 800 123 4567')">
+            <span><i class="fas fa-headset" style="color:var(--gold);margin-right:12px;font-size:13px"></i> Concierge</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+        <button class="drawer-nav-item" onclick="showToastDrawer('📍 Victoria Island, Lagos. Open Mon-Sat 10am–8pm')">
+            <span><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:12px;font-size:13px"></i> Find Us — Lagos</span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+        <button class="drawer-nav-item" id="drawerAuthBtn" onclick="drawerOpenAuth()">
+            <span><i class="fas fa-user" style="color:var(--gold);margin-right:12px;font-size:13px" id="drawerUserIcon"></i> <span id="drawerAuthLabel">Login / Register</span></span>
+            <i class="fas fa-chevron-right arrow"></i>
+        </button>
+    </div>
+
+    <div class="drawer-categories">
+        <div class="drawer-cat-title">Browse by Category</div>
+        <div class="drawer-cat-grid">
+            <button class="drawer-cat-btn" onclick="drawerFilter('bags')"><i class="fas fa-shopping-bag"></i> Bags</button>
+            <button class="drawer-cat-btn" onclick="drawerFilter('shoes')"><i class="fas fa-shoe-prints"></i> Shoes</button>
+            <button class="drawer-cat-btn" onclick="drawerFilter('watches')"><i class="fas fa-clock"></i> Watches</button>
+            <button class="drawer-cat-btn" onclick="drawerFilter('clothing')"><i class="fas fa-tshirt"></i> Clothing</button>
+            <button class="drawer-cat-btn" onclick="drawerFilter('accessories')"><i class="fas fa-gem"></i> Accessories</button>
+            <button class="drawer-cat-btn" onclick="drawerFilter('all')"><i class="fas fa-star"></i> All Items</button>
+        </div>
+    </div>
+
+    <div class="drawer-footer">
+        <div class="drawer-actions">
+            <button class="drawer-action-btn btn-gold" onclick="openSidebar('cart'); toggleDrawer()">
+                <i class="fas fa-shopping-bag"></i> Cart (<span id="drawerCartCount">0</span>)
             </button>
-            <button onclick="showLocation()" class="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 border border-gold/50 rounded-full font-semibold hover:bg-gold/10 transition text-cream">
-                <i class="fas fa-map-marker-alt mr-2 text-gold"></i> Victoria Island, Lagos
+            <button class="drawer-action-btn btn-outline" onclick="openSidebar('wishlist'); toggleDrawer()">
+                <i class="fas fa-heart"></i> Wishlist
             </button>
         </div>
-        
-        <div class="flex justify-center gap-6 sm:gap-8 md:gap-16 mt-12 sm:mt-16">
-            <div><div class="text-xl sm:text-2xl md:text-3xl font-bold text-gold" id="stat1">0</div><div class="text-[10px] sm:text-xs uppercase tracking-wider text-stone">Luxury Pieces</div></div>
-            <div><div class="text-xl sm:text-2xl md:text-3xl font-bold text-gold" id="stat2">0</div><div class="text-[10px] sm:text-xs uppercase tracking-wider text-stone">24/7 Concierge</div></div>
-            <div><div class="text-xl sm:text-2xl md:text-3xl font-bold text-gold" id="stat3">0</div><div class="text-[10px] sm:text-xs uppercase tracking-wider text-stone">Designer Brands</div></div>
+        <div class="drawer-social">
+            <span style="font-size:10px;letter-spacing:1.5px;color:var(--stone)">FOLLOW</span>
+            <a href="https://instagram.com/firstclassunique" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@firstclassunique" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/2348001234567" target="_blank"><i class="fab fa-whatsapp"></i></a>
         </div>
     </div>
-    
-    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20 cursor-pointer" onclick="scrollToSection('categories')">
-        <div class="w-6 h-10 border-2 border-gold/40 rounded-full flex justify-center">
-            <div class="w-1 h-2 bg-gold rounded-full mt-2 animate-ping"></div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+    <div class="hero-bg">
+        <div class="hero-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920&h=1080&fit=crop" alt="First Class Unique">
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge glass">
+            <i class="fas fa-crown" style="color:var(--gold)"></i>
+            UNISEX LUXURY — LAGOS, NIGERIA
+        </div>
+        <h1 class="hero-title">First Class <span class="gradient-text">Unique</span></h1>
+        <p class="hero-sub">where fashion meets comfort</p>
+        <p class="hero-desc">Lagos' premier destination for sophisticated unisex style — curated for the modern tastemaker.</p>
+        <div class="hero-btns">
+            <button class="btn-primary" onclick="scrollToSection('products')">Explore Collection <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
+            <button class="btn-ghost" onclick="showLocation()"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:8px"></i> Victoria Island, Lagos</button>
+        </div>
+        <div class="hero-stats">
+            <div><div class="hero-stat-num" id="stat1">0</div><div class="hero-stat-label">Luxury Pieces</div></div>
+            <div><div class="hero-stat-num" id="stat2">0</div><div class="hero-stat-label">24/7 Concierge</div></div>
+            <div><div class="hero-stat-num" id="stat3">0</div><div class="hero-stat-label">Designer Brands</div></div>
         </div>
     </div>
+    <div class="scroll-indicator" onclick="scrollToSection('categories')"><div class="scroll-dot"></div></div>
 </section>
 
-<!-- Category Showcase -->
-<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20 relative z-30">
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="bags">
-            <i class="fas fa-shopping-bag text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-xs sm:text-sm text-cream">Bags</p>
-        </div>
-        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="shoes">
-            <i class="fas fa-shoe-prints text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-xs sm:text-sm text-cream">Shoes</p>
-        </div>
-        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="watches">
-            <i class="fas fa-clock text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-xs sm:text-sm text-cream">Watches</p>
-        </div>
-        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="clothing">
-            <i class="fas fa-tshirt text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-xs sm:text-sm text-cream">Clothing</p>
-        </div>
-        <div class="category-card glass-card rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center cursor-pointer group transition-all hover:-translate-y-2" data-cat="accessories">
-            <i class="fas fa-gem text-2xl sm:text-3xl text-gold mb-2 sm:mb-3 group-hover:scale-110 transition"></i>
-            <p class="font-semibold text-xs sm:text-sm text-cream">Accessories</p>
-        </div>
+<!-- ========== CATEGORIES ========== -->
+<div id="categories" style="margin-top:-48px;position:relative;z-index:3;max-width:1280px;margin-left:auto;margin-right:auto;padding:0 20px;margin-top:-48px">
+    <div class="categories-grid">
+        <div class="cat-card" onclick="filterAndScroll('bags')"><i class="fas fa-shopping-bag"></i><span>Bags</span></div>
+        <div class="cat-card" onclick="filterAndScroll('shoes')"><i class="fas fa-shoe-prints"></i><span>Shoes</span></div>
+        <div class="cat-card" onclick="filterAndScroll('watches')"><i class="fas fa-clock"></i><span>Watches</span></div>
+        <div class="cat-card" onclick="filterAndScroll('clothing')"><i class="fas fa-tshirt"></i><span>Clothing</span></div>
+        <div class="cat-card" onclick="filterAndScroll('accessories')"><i class="fas fa-gem"></i><span>Accessories</span></div>
     </div>
-</section>
+</div>
 
-<!-- Products Section -->
-<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-    <div class="text-center mb-8 sm:mb-12">
-        <div class="inline-block glass px-3 sm:px-4 py-1 rounded-full text-xs tracking-wider mb-3 sm:mb-4 text-cream">
-            <i class="fas fa-star-of-life text-gold mr-1"></i> UNISEX CURATION
-        </div>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold mb-2 sm:mb-3 text-cream">Editor's Selection</h2>
-        <p class="text-stone text-sm sm:text-base max-w-xl mx-auto">Handpicked for the modern Lagos tastemaker</p>
-        <div class="location-badge inline-flex items-center gap-2 mt-4 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm cursor-pointer" onclick="showLocation()">
-            <i class="fas fa-map-pin text-gold"></i>
-            <span class="text-cream">📍 Flagship Boutique: Victoria Island, Lagos, Nigeria</span>
+<!-- ========== PRODUCTS ========== -->
+<section class="section-wrap" id="products" style="padding-top:60px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px">
+        <div>
+            <div class="section-label"><i class="fas fa-star"></i> EDITOR'S CURATION</div>
+            <h2 class="section-title">Editor's Selection</h2>
+            <p class="section-sub">Handpicked for the modern Lagos tastemaker</p>
+            <div class="location-pill" onclick="showLocation()">
+                <i class="fas fa-map-pin" style="color:var(--gold)"></i>
+                Flagship Boutique: Victoria Island, Lagos
+            </div>
         </div>
     </div>
-    
-    <div class="flex flex-wrap justify-between items-center gap-3 sm:gap-4 mb-6 sm:mb-8 pb-4 border-b border-white/10">
-        <div class="flex flex-wrap gap-2 sm:gap-3">
-            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-gold text-ebony transition-all hover:scale-105" data-filter="all">All</button>
-            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="bags">Bags</button>
-            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="shoes">Shoes</button>
-            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="watches">Watches</button>
-            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="clothing">Clothing</button>
-            <button class="filter-btn px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/20 transition-all text-cream" data-filter="accessories">Accessories</button>
+
+    <div class="filter-bar">
+        <div class="filter-chips" id="filterChips">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="bags">Bags</button>
+            <button class="filter-chip" data-filter="shoes">Shoes</button>
+            <button class="filter-chip" data-filter="watches">Watches</button>
+            <button class="filter-chip" data-filter="clothing">Clothing</button>
+            <button class="filter-chip" data-filter="accessories">Accessories</button>
         </div>
-        <select id="sortSelect" class="bg-white/5 border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none focus:border-gold transition-all text-cream">
+        <select class="sort-select" id="sortSelect" onchange="currentSort=this.value;renderProducts()">
             <option value="default">Featured</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
             <option value="rating">Top Rated</option>
         </select>
     </div>
-    
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
-    
-    <div class="text-center mt-8 sm:mt-12">
-        <button id="loadMoreBtn" class="px-6 sm:px-8 py-2.5 sm:py-3 border border-gold/40 rounded-full hover:border-gold transition-all hover:scale-105 text-cream text-sm sm:text-base">
-            Discover More <i class="fas fa-arrow-right ml-2"></i>
-        </button>
+
+    <div id="productsGrid"></div>
+    <div class="load-more-wrap">
+        <button class="btn-outline-gold" id="loadMoreBtn">Discover More <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
     </div>
 </section>
 
-<!-- Newsletter -->
-<section class="relative py-16 sm:py-24 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#12100e] to-[#1c1814]"></div>
-    <div class="relative z-10 max-w-3xl mx-auto text-center px-4">
-        <div class="inline-block glass px-3 sm:px-4 py-1 rounded-full text-xs tracking-wider mb-3 sm:mb-4 text-cream">
-            <i class="fas fa-envelope text-gold mr-1"></i> THE FIRST CLASS CIRCLE
-        </div>
-        <h3 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-cream">Become an Insider</h3>
-        <p class="text-stone text-sm sm:text-base mb-5 sm:mb-6">Receive early access to drops, exclusive invites, and 15% off your first order</p>
-        <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input type="email" id="newsletterEmail" placeholder="Your email address" class="flex-1 px-4 sm:px-5 py-3 bg-white/5 border border-white/10 rounded-full focus:outline-none focus:border-gold transition-all text-cream text-sm">
-            <button id="newsletterBtn" class="px-6 sm:px-8 py-3 bg-gold text-ebony rounded-full font-semibold hover:bg-gold-light transition-all hover:scale-105 text-sm sm:text-base">Subscribe</button>
+<!-- ========== NEWSLETTER ========== -->
+<section id="newsletter">
+    <div class="newsletter-wrap">
+        <div class="section-label" style="justify-content:center"><i class="fas fa-envelope"></i> THE FIRST CLASS CIRCLE</div>
+        <h2 class="section-title">Become an Insider</h2>
+        <p class="section-sub">Early access to drops, exclusive invites &amp; 15% off your first order</p>
+        <div class="newsletter-input-row">
+            <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Your email address">
+            <button class="btn-primary" id="newsletterBtn">Subscribe</button>
         </div>
     </div>
 </section>
 
-<!-- Footer -->
-<footer class="border-t border-white/10 pt-12 sm:pt-16 pb-6 sm:pb-8">
-    <div class="max-w-7xl mx-auto px-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 text-center sm:text-left">
-            <div class="sm:col-span-2">
-                <div class="text-xl sm:text-2xl font-serif font-bold mb-1 text-cream cursor-pointer" onclick="scrollToTop()">FIRST CLASS <span class="gradient-text">UNIQUE</span></div>
-                <p class="text-xs sm:text-sm text-gold mb-1">where fashion meets comfort</p>
-                <p class="text-stone text-xs sm:text-sm mb-2 cursor-pointer" onclick="showLocation()">📍 Victoria Island, Lagos, Nigeria</p>
-                <p class="text-stone text-xs sm:text-sm mb-4">The definitive destination for unisex luxury in West Africa.</p>
-                <div class="flex justify-center sm:justify-start space-x-5">
-                    <a href="https://instagram.com/firstclassunique" target="_blank" class="text-xl sm:text-2xl text-stone hover:text-gold transition cursor-pointer hover:scale-110"><i class="fab fa-instagram"></i></a>
-                    <a href="https://tiktok.com/@firstclassunique" target="_blank" class="text-xl sm:text-2xl text-stone hover:text-gold transition cursor-pointer hover:scale-110"><i class="fab fa-tiktok"></i></a>
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;cursor:pointer;margin-bottom:6px" onclick="scrollToSection('hero')">FIRST CLASS <span class="gradient-text">UNIQUE</span></div>
+                <div style="font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:12px">WHERE FASHION MEETS COMFORT</div>
+                <p style="font-size:13px;color:var(--stone);line-height:1.6;margin-bottom:16px">The definitive destination for unisex luxury in West Africa. Beautifully curated for Lagos and beyond.</p>
+                <p style="font-size:12px;color:var(--stone);cursor:pointer" onclick="showLocation()"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px"></i> Victoria Island, Lagos, Nigeria</p>
+                <p style="font-size:12px;color:var(--stone);margin-top:6px"><i class="fas fa-phone" style="color:var(--gold);margin-right:6px"></i> +234 800 123 4567</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/firstclassunique" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/@firstclassunique" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/2348001234567" target="_blank"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
             <div>
-                <h4 class="font-semibold mb-3 text-xs sm:text-sm uppercase tracking-wider text-cream">Shop</h4>
-                <ul class="space-y-2 text-xs sm:text-sm text-stone">
-                    <li><a href="#" onclick="scrollToSection('products'); showToast('✨ New arrivals coming soon!'); return false;" class="hover:text-gold transition">New Arrivals</a></li>
-                    <li><a href="#" onclick="scrollToSection('products'); filterProducts('all'); return false;" class="hover:text-gold transition">Best Sellers</a></li>
-                    <li><a href="#" onclick="showToast('🔥 Limited edition pieces — exclusive to Lagos boutique'); return false;" class="hover:text-gold transition">Limited Edition</a></li>
-                    <li><a href="#" onclick="showToast('👥 Unisex collection — designed for everyone'); return false;" class="hover:text-gold transition">Unisex Collection</a></li>
-                </ul>
+                <div class="footer-heading">Shop</div>
+                <a class="footer-link" onclick="filterAndScroll('all')">New Arrivals</a>
+                <a class="footer-link" onclick="filterAndScroll('bags')">Bags</a>
+                <a class="footer-link" onclick="filterAndScroll('shoes')">Shoes</a>
+                <a class="footer-link" onclick="filterAndScroll('watches')">Watches</a>
+                <a class="footer-link" onclick="filterAndScroll('clothing')">Clothing</a>
+                <a class="footer-link" onclick="filterAndScroll('accessories')">Accessories</a>
             </div>
             <div>
-                <h4 class="font-semibold mb-3 text-xs sm:text-sm uppercase tracking-wider text-cream">Support</h4>
-                <ul class="space-y-2 text-xs sm:text-sm text-stone">
-                    <li><a href="#" onclick="showToast('📞 Concierge: +234 800 123 4567 | 24/7 WhatsApp support'); return false;" class="hover:text-gold transition">Concierge</a></li>
-                    <li><a href="#" onclick="showToast('🚚 Free shipping within Lagos. International shipping available.'); return false;" class="hover:text-gold transition">Shipping (Lagos & Int'l)</a></li>
-                    <li><a href="#" onclick="showToast('📏 Size guide sent to your email. Request now!'); return false;" class="hover:text-gold transition">Size Guide</a></li>
-                    <li><a href="#" onclick="showToast('❓ FAQs: Visit our FAQ page or chat with concierge'); return false;" class="hover:text-gold transition">FAQs</a></li>
-                </ul>
+                <div class="footer-heading">Support</div>
+                <a class="footer-link" onclick="showToast('📞 +234 800 123 4567 — 24/7 WhatsApp')">Concierge</a>
+                <a class="footer-link" onclick="showToast('🚚 Free shipping within Lagos. Int\'l available.')">Shipping</a>
+                <a class="footer-link" onclick="showToast('📏 Size guide available — ask our concierge!')">Size Guide</a>
+                <a class="footer-link" onclick="showToast('↩️ Returns accepted within 14 days of delivery')">Returns</a>
+                <a class="footer-link" onclick="showToast('❓ FAQs: Chat with us on WhatsApp!')">FAQs</a>
             </div>
             <div>
-                <h4 class="font-semibold mb-3 text-xs sm:text-sm uppercase tracking-wider text-cream">Payments</h4>
-                <div class="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4">
-                    <div onclick="openPaymentModal('Visa')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
-                        <i class="fab fa-cc-visa text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
-                        <span class="text-[10px] mt-1 text-stone">Visa</span>
-                    </div>
-                    <div onclick="openPaymentModal('Mastercard')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
-                        <i class="fab fa-cc-mastercard text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
-                        <span class="text-[10px] mt-1 text-stone">Mastercard</span>
-                    </div>
-                    <div onclick="openPaymentModal('American Express')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
-                        <i class="fab fa-cc-amex text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
-                        <span class="text-[10px] mt-1 text-stone">Amex</span>
-                    </div>
-                    <div onclick="openPaymentModal('Credit Card')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
-                        <i class="fas fa-credit-card text-2xl sm:text-3xl text-stone hover:text-gold transition"></i>
-                        <span class="text-[10px] mt-1 text-stone">Card</span>
-                    </div>
-                    <div onclick="openPaymentModal('Verve')" class="payment-option cursor-pointer p-2 rounded-lg flex flex-col items-center">
-                        <span class="text-sm sm:text-base font-semibold text-gold">Verve</span>
-                        <span class="text-[10px] text-stone">Local</span>
-                    </div>
+                <div class="footer-heading">Payments Accepted</div>
+                <div class="payment-icons" style="justify-content:flex-start;margin-bottom:16px">
+                    <i class="fab fa-cc-visa pay-icon" onclick="openPayModal('Visa')" title="Visa"></i>
+                    <i class="fab fa-cc-mastercard pay-icon" onclick="openPayModal('Mastercard')" title="Mastercard"></i>
+                    <i class="fab fa-cc-amex pay-icon" onclick="openPayModal('American Express')" title="Amex"></i>
+                    <i class="fab fa-cc-discover pay-icon" onclick="openPayModal('Discover')" title="Discover"></i>
+                    <span style="font-size:14px;font-weight:700;color:var(--gold);cursor:pointer" onclick="openPayModal('Verve')">Verve</span>
                 </div>
-                <p class="text-xs text-stone mt-3 cursor-pointer" onclick="showToast('🔒 Your payment info is SSL encrypted and secure')">🔒 SSL Encrypted</p>
-                <p class="text-xs text-stone cursor-pointer" onclick="showLocation()">📍 Lagos, Nigeria</p>
+                <p style="font-size:11px;color:var(--stone);cursor:pointer" onclick="showToast('🔒 256-bit SSL encryption on all transactions')">
+                    <i class="fas fa-lock" style="color:var(--gold);margin-right:6px"></i>SSL Encrypted &amp; Secure
+                </p>
+                <p style="font-size:11px;color:var(--stone);margin-top:8px">
+                    <i class="fas fa-shield-alt" style="color:var(--gold);margin-right:6px"></i>Buyer Protection Guaranteed
+                </p>
             </div>
         </div>
-        <div class="text-center text-stone text-[10px] sm:text-xs pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-white/10">
-            © 2026 First Class Unique Boutique — Where Fashion Meets Comfort. Proudly based in Lagos, Nigeria.
+        <div class="footer-bottom">
+            <span class="footer-copy">© 2026 First Class Unique Boutique. Proudly Lagos, Nigeria.</span>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa pay-icon"></i>
+                <i class="fab fa-cc-mastercard pay-icon"></i>
+                <i class="fab fa-cc-amex pay-icon"></i>
+            </div>
         </div>
     </div>
 </footer>
 
-<!-- Payment Modal - WITH STANDARDIZED CARD INPUTS -->
-<div id="paymentModal" class="modal">
-    <div class="modal-content">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="font-serif text-xl font-bold text-cream">Pay with <span id="paymentMethodName" class="text-gold">Visa</span></h3>
-            <button onclick="closePaymentModal()" class="text-2xl text-cream hover:text-gold">&times;</button>
-        </div>
-        <div class="space-y-4">
-            <!-- Card Number - Auto format with spaces every 4 digits -->
-            <div>
-                <label class="text-xs text-stone mb-1 block">Card Number</label>
-                <input type="text" id="cardNumber" maxlength="19" placeholder="1234 5678 9012 3456" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone payment-input">
-            </div>
-            
-            <!-- Expiry (MM/YY) - Auto adds / after 2 digits -->
-            <div class="flex gap-3">
-                <div class="flex-1">
-                    <label class="text-xs text-stone mb-1 block">Expiry Date</label>
-                    <input type="text" id="expiryDate" maxlength="5" placeholder="MM/YY" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone payment-input">
-                </div>
-                <div class="flex-1">
-                    <label class="text-xs text-stone mb-1 block">CVV</label>
-                    <input type="text" id="cvv" maxlength="4" placeholder="123" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone payment-input">
-                </div>
-            </div>
-            
-            <div>
-                <label class="text-xs text-stone mb-1 block">Cardholder Name</label>
-                <input type="text" id="cardholderName" placeholder="John Doe" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
-            </div>
-            
-            <button onclick="processPayment()" class="w-full py-3 bg-gold text-ebony rounded-full font-semibold hover:bg-gold-light transition">Pay Now</button>
-            <p class="text-xs text-stone text-center">🔒 Secure payment processing</p>
-        </div>
+<!-- ========== CART SIDEBAR ========== -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebars()"></div>
+<div class="sidebar" id="cartSidebar">
+    <div class="sidebar-header">
+        <h2 class="sidebar-title">Your Cart</h2>
+        <button class="sidebar-close" onclick="closeSidebars()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="sidebar-body" id="cartBody"></div>
+    <div class="sidebar-footer">
+        <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="cart-total-row"><span>Shipping</span><span style="color:var(--gold)">Free (Lagos)</span></div>
+        <div class="cart-grand"><span>Total</span><span id="cartTotal">$0.00</span></div>
+        <button class="btn-primary" style="width:100%;margin-top:16px;padding:14px" onclick="checkout()">Proceed to Checkout</button>
     </div>
 </div>
 
-<!-- Login/Register Modal -->
-<div id="loginRegisterModal" class="modal">
-    <div class="modal-content">
-        <div class="flex justify-between items-center mb-4">
-            <h3 class="font-serif text-xl font-bold text-cream" id="modalTitle">Login</h3>
-            <button onclick="closeLoginModal()" class="text-2xl text-cream hover:text-gold">&times;</button>
-        </div>
-        
-        <div id="loginForm">
-            <input type="email" id="loginEmail" placeholder="Email Address" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
-            <input type="password" id="loginPassword" placeholder="Password" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
-            <button onclick="login()" class="w-full py-3 bg-gold text-ebony rounded-full font-semibold mb-3">Login</button>
-            <p class="text-center text-stone text-sm">Don't have an account? <a href="#" onclick="showRegisterForm()" class="text-gold hover:underline">Register</a></p>
-        </div>
-        
-        <div id="registerForm" style="display:none;">
-            <input type="text" id="regName" placeholder="Full Name" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
-            <input type="email" id="regEmail" placeholder="Email Address" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
-            <input type="password" id="regPassword" placeholder="Password" class="w-full px-4 py-3 mb-3 bg-white/5 border border-white/10 rounded-lg text-cream placeholder-stone">
-            <button onclick="register()" class="w-full py-3 bg-gold text-ebony rounded-full font-semibold mb-3">Register</button>
-            <p class="text-center text-stone text-sm">Already have an account? <a href="#" onclick="showLoginForm()" class="text-gold hover:underline">Login</a></p>
-        </div>
+<!-- ========== WISHLIST SIDEBAR ========== -->
+<div class="sidebar" id="wishlistSidebar">
+    <div class="sidebar-header">
+        <h2 class="sidebar-title">Wishlist</h2>
+        <button class="sidebar-close" onclick="closeSidebars()"><i class="fas fa-times"></i></button>
     </div>
+    <div class="sidebar-body" id="wishlistBody"></div>
 </div>
 
-<!-- Cart Sidebar -->
-<div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-[450px] md:w-[500px] h-full bg-[#12100e] shadow-2xl z-50 transform translate-x-full transition-transform duration-500 ease-out">
-    <div class="h-full flex flex-col">
-        <div class="p-4 sm:p-6 border-b border-white/10 flex justify-between items-center">
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream">Your Cart</h2>
-            <button id="closeCartBtn" class="text-2xl sm:text-3xl hover:text-gold transition text-cream">&times;</button>
+<!-- ========== PAYMENT MODAL ========== -->
+<div class="modal-bg" id="payModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title">Pay with <span id="payMethodLabel" class="gradient-text">Card</span></h3>
+            <button class="modal-close" onclick="closeModal('payModal')"><i class="fas fa-times"></i></button>
         </div>
-        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-            <p class="text-stone text-center py-8">Your cart awaits luxury</p>
+        <div class="card-brands">
+            <i class="fab fa-cc-visa" style="font-size:28px;color:var(--stone)"></i>
+            <i class="fab fa-cc-mastercard" style="font-size:28px;color:var(--stone)"></i>
+            <i class="fab fa-cc-amex" style="font-size:28px;color:var(--stone)"></i>
+            <i class="fab fa-cc-discover" style="font-size:28px;color:var(--stone)"></i>
+            <span style="font-size:14px;font-weight:700;color:var(--gold)">Verve</span>
         </div>
-        <div class="border-t border-white/10 p-4 sm:p-6">
-            <div class="space-y-3 mb-4">
-                <div class="flex justify-between text-cream text-sm sm:text-base">
-                    <span class="text-stone">Subtotal</span>
-                    <span id="cartSubtotal" class="font-semibold">$0.00</span>
-                </div>
-                <div class="flex justify-between text-xs sm:text-sm">
-                    <span class="text-stone">Shipping</span>
-                    <span class="text-stone">Free (Lagos)</span>
-                </div>
-                <div class="flex justify-between text-base sm:text-lg font-bold pt-3 border-t border-white/10 text-cream">
-                    <span>Total</span>
-                    <span id="cartTotalPrice">$0.00</span>
-                </div>
+        <div class="form-group">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-input" id="cardNum" maxlength="19" placeholder="1234 1234 1234 1234" oninput="fmtCard(this)">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Expiry Date</label>
+                <input type="text" class="form-input" id="cardExp" maxlength="5" placeholder="MM / YY" oninput="fmtExpiry(this)">
             </div>
-            <button id="checkoutBtn" class="w-full py-3 sm:py-4 bg-gold text-ebony rounded-full font-semibold hover:bg-gold-light transition transform hover:scale-[1.02] text-sm sm:text-base">Proceed to Checkout</button>
+            <div class="form-group">
+                <label class="form-label">Security Code</label>
+                <input type="text" class="form-input" id="cardCvv" maxlength="4" placeholder="CVC" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
         </div>
+        <div class="form-group">
+            <label class="form-label">Cardholder Name</label>
+            <input type="text" class="form-input" id="cardName" placeholder="Full name on card">
+        </div>
+        <button class="btn-primary" style="width:100%;padding:14px" onclick="processPayment()">Pay Now</button>
+        <div class="form-hint"><i class="fas fa-lock"></i> 256-bit SSL encrypted and secure</div>
     </div>
 </div>
 
-<!-- Wishlist Sidebar -->
-<div id="wishlistSidebar" class="fixed top-0 right-0 w-full sm:w-[400px] md:w-[450px] h-full bg-[#12100e] shadow-2xl z-50 transform translate-x-full transition-transform duration-500 ease-out">
-    <div class="p-4 sm:p-6 border-b border-white/10 flex justify-between items-center">
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream">Wishlist</h2>
-        <button id="closeWishlistBtn" class="text-2xl sm:text-3xl hover:text-gold transition text-cream">&times;</button>
-    </div>
-    <div id="wishlistContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-        <p class="text-stone text-center py-8">Your wishlist is empty</p>
+<!-- ========== AUTH MODAL ========== -->
+<div class="modal-bg" id="authModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title" id="authTitle">Welcome Back</h3>
+            <button class="modal-close" onclick="closeModal('authModal')"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="tab-row">
+            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchTab('register')">Register</button>
+        </div>
+        <!-- Login -->
+        <div class="tab-form active" id="loginTab">
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" id="loginPass" placeholder="Your password">
+            </div>
+            <button class="btn-primary" style="width:100%;padding:13px" onclick="login()">Login</button>
+            <p style="text-align:center;font-size:12px;color:var(--stone);margin-top:14px">Forgot password? <span style="color:var(--gold);cursor:pointer" onclick="showToast('🔐 Password reset link sent to your email!')">Reset here</span></p>
+        </div>
+        <!-- Register -->
+        <div class="tab-form" id="registerTab">
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="regName" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="regEmail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" id="regPass" placeholder="Create a password">
+            </div>
+            <button class="btn-primary" style="width:100%;padding:13px" onclick="register()">Create Account</button>
+            <p style="text-align:center;font-size:11px;color:var(--stone);margin-top:14px">By registering, you agree to our Terms &amp; Privacy Policy.</p>
+        </div>
     </div>
 </div>
 
 <script>
-    const products = [
-        { id: 1, name: "The Heritage Tote", category: "bags", price: 1290, originalPrice: 1890, rating: 4.8, reviews: 124, stock: 15, image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600&h=750&fit=crop", badge: "Limited", brand: "Chanel" },
-        { id: 2, name: "Lagos Loafers", category: "shoes", price: 890, originalPrice: 1200, rating: 4.9, reviews: 89, stock: 8, image: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&h=750&fit=crop", badge: "Best Seller", brand: "Gucci" },
-        { id: 3, name: "Chronograph Elite", category: "watches", price: 2450, originalPrice: 3200, rating: 4.7, reviews: 56, stock: 5, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=750&fit=crop", badge: "Swiss Made", brand: "Rolex" },
-        { id: 4, name: "Unisex Silk Overshirt", category: "clothing", price: 550, originalPrice: 780, rating: 4.6, reviews: 42, stock: 25, image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=750&fit=crop", badge: "Eco", brand: "Prada" },
-        { id: 5, name: "Oblique Tote", category: "bags", price: 1850, originalPrice: 2400, rating: 4.9, reviews: 203, stock: 3, image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600&h=750&fit=crop", badge: "Exclusive", brand: "Dior" },
-        { id: 6, name: "Unisex Runner", category: "shoes", price: 720, originalPrice: 950, rating: 4.5, reviews: 67, stock: 12, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=750&fit=crop", badge: "Limited", brand: "Balenciaga" },
-        { id: 7, name: "Gold Skeleton Watch", category: "watches", price: 1890, originalPrice: 2600, rating: 4.8, reviews: 34, stock: 7, image: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=600&h=750&fit=crop", badge: "Limited Ed", brand: "Cartier" },
-        { id: 8, name: "Cashmere Hoodie", category: "clothing", price: 430, originalPrice: 620, rating: 4.7, reviews: 98, stock: 30, image: "https://images.unsplash.com/photo-1602810319428-019690571b5b?w=600&h=750&fit=crop", badge: "Sale", brand: "Fendi" },
-        { id: 9, name: "Leather Card Holder", category: "accessories", price: 290, originalPrice: 450, rating: 4.5, reviews: 112, stock: 50, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=750&fit=crop", badge: "Gift", brand: "Hermès" },
-        { id: 10, name: "Shield Sunglasses", category: "accessories", price: 450, originalPrice: 650, rating: 4.6, reviews: 87, stock: 20, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&h=750&fit=crop", badge: "Trending", brand: "Dior" }
-    ];
+// ============ DATA ============
+const products = [
+    { id:1, name:"The Heritage Tote", category:"bags", price:1290, originalPrice:1890, rating:4.8, reviews:124, image:"https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600&h=750&fit=crop", badge:"Limited", brand:"Chanel" },
+    { id:2, name:"Lagos Loafers", category:"shoes", price:890, originalPrice:1200, rating:4.9, reviews:89, image:"https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=600&h=750&fit=crop", badge:"Best Seller", brand:"Gucci" },
+    { id:3, name:"Chronograph Elite", category:"watches", price:2450, originalPrice:3200, rating:4.7, reviews:56, image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=750&fit=crop", badge:"Swiss Made", brand:"Rolex" },
+    { id:4, name:"Unisex Silk Overshirt", category:"clothing", price:550, originalPrice:780, rating:4.6, reviews:42, image:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=750&fit=crop", badge:"Eco", brand:"Prada" },
+    { id:5, name:"Oblique Tote", category:"bags", price:1850, originalPrice:2400, rating:4.9, reviews:203, image:"https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=600&h=750&fit=crop", badge:"Exclusive", brand:"Dior" },
+    { id:6, name:"Unisex Runner", category:"shoes", price:720, originalPrice:950, rating:4.5, reviews:67, image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=750&fit=crop", badge:"Limited", brand:"Balenciaga" },
+    { id:7, name:"Gold Skeleton Watch", category:"watches", price:1890, originalPrice:2600, rating:4.8, reviews:34, image:"https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=600&h=750&fit=crop", badge:"Limited Ed", brand:"Cartier" },
+    { id:8, name:"Cashmere Hoodie", category:"clothing", price:430, originalPrice:620, rating:4.7, reviews:98, image:"https://images.unsplash.com/photo-1602810319428-019690571b5b?w=600&h=750&fit=crop", badge:"Sale", brand:"Fendi" },
+    { id:9, name:"Leather Card Holder", category:"accessories", price:290, originalPrice:450, rating:4.5, reviews:112, image:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&h=750&fit=crop", badge:"Gift", brand:"Hermès" },
+    { id:10, name:"Shield Sunglasses", category:"accessories", price:450, originalPrice:650, rating:4.6, reviews:87, image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&h=750&fit=crop", badge:"Trending", brand:"Dior" }
+];
 
-    let cart = JSON.parse(localStorage.getItem('fcu_cart')) || [];
-    let wishlist = JSON.parse(localStorage.getItem('fcu_wishlist')) || [];
-    let displayCount = 8;
-    let currentFilter = 'all';
-    let currentSort = 'default';
-    
-    let currentUser = JSON.parse(localStorage.getItem('fcu_currentUser')) || null;
-    let users = JSON.parse(localStorage.getItem('fcu_users')) || [];
+let cart = JSON.parse(localStorage.getItem('fcu_cart')||'[]');
+let wishlist = JSON.parse(localStorage.getItem('fcu_wishlist')||'[]');
+let users = JSON.parse(localStorage.getItem('fcu_users')||'[]');
+let currentUser = JSON.parse(localStorage.getItem('fcu_currentUser')||'null');
+let currentFilter = 'all';
+let currentSort = 'default';
+let displayCount = 8;
+let searchQuery = '';
+let drawerOpen = false;
+let mobileSearchOpen = false;
 
-    // ========== PAYMENT CARD FORMATTING FUNCTIONS ==========
-    
-    // Format card number with spaces every 4 digits
-    function formatCardNumber(input) {
-        let value = input.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
-        if (value.length > 16) value = value.slice(0, 16);
-        let formatted = '';
-        for (let i = 0; i < value.length; i++) {
-            if (i > 0 && i % 4 === 0) formatted += ' ';
-            formatted += value[i];
-        }
-        input.value = formatted;
-    }
-    
-    // Format expiry date: auto-add / after 2 digits
-    function formatExpiryDate(input) {
-        let value = input.value.replace(/[^0-9]/g, '');
-        if (value.length > 4) value = value.slice(0, 4);
-        
-        if (value.length >= 3) {
-            let month = value.slice(0, 2);
-            let year = value.slice(2, 4);
-            if (parseInt(month) > 12) month = '12';
-            if (parseInt(month) < 1) month = '01';
-            input.value = month + '/' + year;
-        } else if (value.length === 2) {
-            let month = value;
-            if (parseInt(month) > 12) month = '12';
-            if (parseInt(month) < 1) month = '01';
-            input.value = month + '/';
-        } else {
-            input.value = value;
-        }
-    }
-    
-    // Format CVV: numbers only, max 4 digits
-    function formatCVV(input) {
-        input.value = input.value.replace(/[^0-9]/g, '').slice(0, 3);
-    }
-    
-    // ========== CORE FUNCTIONS ==========
-    
-    function showToast(message, isError = false) {
-        const toast = document.getElementById('toast');
-        toast.textContent = message;
-        toast.style.background = isError ? '#dc2626' : '#c6a15b';
-        toast.style.color = isError ? 'white' : '#12100e';
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
-    }
+// ============ TOAST ============
+function showToast(msg, isErr=false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = isErr ? '#ef4444' : 'var(--gold)';
+    t.style.color = isErr ? '#fff' : 'var(--ebony)';
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+function showLocation() { showToast('📍 First Class Unique — Victoria Island, Lagos. Mon–Sat 10am–8pm. +234 800 123 4567'); }
 
-    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
-    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
-    function showLocation() { showToast('📍 First Class Unique Boutique — 123 Victoria Island, Lagos, Nigeria. Open Mon-Sat 10am-8pm'); }
-    
-    function openPaymentModal(method) {
-        document.getElementById('paymentMethodName').innerText = method;
-        document.getElementById('paymentModal').classList.add('active');
-        // Clear payment form fields
-        document.getElementById('cardNumber').value = '';
-        document.getElementById('expiryDate').value = '';
-        document.getElementById('cvv').value = '';
-        document.getElementById('cardholderName').value = '';
-    }
-    function closePaymentModal() { document.getElementById('paymentModal').classList.remove('active'); }
-    
-    function processPayment() {
-        const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
-        const expiry = document.getElementById('expiryDate').value;
-        const cvv = document.getElementById('cvv').value;
-        const cardholder = document.getElementById('cardholderName').value.trim();
-        
-        if (!cardNumber || cardNumber.length < 16) {
-            showToast('Please enter a valid 16-digit card number', true);
-            return;
-        }
-        if (!expiry || expiry.length < 5) {
-            showToast('Please enter valid expiry date (MM/YY)', true);
-            return;
-        }
-        if (!cvv || cvv.length < 3) {
-            showToast('Please enter valid CVV', true);
-            return;
-        }
-        if (!cardholder) {
-            showToast('Please enter cardholder name', true);
-            return;
-        }
-        
-        showToast('💳 Payment processed successfully! Thank you for shopping with First Class Unique.');
-        closePaymentModal();
-    }
-    
-    function filterProducts(cat) { currentFilter = cat; displayCount = 8; renderProducts(); }
+// ============ SCROLL ============
+function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth'});
+}
 
-    // Login/Register Functions
-    function openLoginModal() { 
-        document.getElementById('loginRegisterModal').classList.add('active');
-        showLoginForm();
-    }
-    function closeLoginModal() { document.getElementById('loginRegisterModal').classList.remove('active'); }
-    
-    function showRegisterForm() {
-        document.getElementById('loginForm').style.display = 'none';
-        document.getElementById('registerForm').style.display = 'block';
-        document.getElementById('modalTitle').innerText = 'Register';
-    }
-    
-    function showLoginForm() {
-        document.getElementById('loginForm').style.display = 'block';
-        document.getElementById('registerForm').style.display = 'none';
-        document.getElementById('modalTitle').innerText = 'Login';
-        document.getElementById('loginEmail').value = '';
-        document.getElementById('loginPassword').value = '';
-    }
-    
-    function register() {
-        const name = document.getElementById('regName').value.trim();
-        const email = document.getElementById('regEmail').value.trim();
-        const password = document.getElementById('regPassword').value;
-        
-        if (!name || !email || !password) {
-            showToast('Please fill all fields', true);
-            return;
-        }
-        if (users.find(u => u.email === email)) {
-            showToast('Email already registered', true);
-            return;
-        }
-        
-        users.push({ name, email, password });
-        localStorage.setItem('fcu_users', JSON.stringify(users));
-        currentUser = { name, email };
-        localStorage.setItem('fcu_currentUser', JSON.stringify(currentUser));
-        showToast(`Welcome ${name}!`);
-        closeLoginModal();
-        updateUserUI();
-    }
-    
-    function login() {
-        const email = document.getElementById('loginEmail').value.trim();
-        const password = document.getElementById('loginPassword').value;
-        const user = users.find(u => u.email === email && u.password === password);
-        
-        if (!user) {
-            showToast('Invalid email or password', true);
-            return;
-        }
-        
-        currentUser = user;
-        localStorage.setItem('fcu_currentUser', JSON.stringify(currentUser));
-        showToast(`Welcome back ${user.name}!`);
-        closeLoginModal();
-        updateUserUI();
-    }
-    
-    function logout() {
-        currentUser = null;
-        localStorage.removeItem('fcu_currentUser');
-        showToast('Logged out successfully');
-        updateUserUI();
-        document.getElementById('userDropdown').classList.remove('show');
-    }
-    
-    function updateUserUI() {
-        const userIcon = document.getElementById('userIcon');
-        const loginMenuBtn = document.getElementById('loginMenuBtn');
-        const logoutMenuBtn = document.getElementById('logoutMenuBtn');
-        const userInfo = document.getElementById('userInfo');
-        
-        if (currentUser) {
-            userIcon.className = 'fas fa-user-check text-ebony text-xs sm:text-sm';
-            loginMenuBtn.classList.add('hidden');
-            logoutMenuBtn.classList.remove('hidden');
-            userInfo.innerHTML = `<span class="text-gold font-semibold">${currentUser.name}</span><br><span class="text-stone text-xs">Logged in</span>`;
-        } else {
-            userIcon.className = 'fas fa-user text-ebony text-xs sm:text-sm';
-            loginMenuBtn.classList.remove('hidden');
-            logoutMenuBtn.classList.add('hidden');
-            userInfo.innerHTML = '<span class="text-stone text-xs">Not logged in</span><br><span class="text-gold text-xs">Click to login</span>';
-        }
-    }
+// ============ NAVBAR SCROLL ============
+window.addEventListener('scroll', ()=>{
+    const p = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progressBar').style.width = p + '%';
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 40);
 
-    // Cart Functions
-    function saveCart() {
-        localStorage.setItem('fcu_cart', JSON.stringify(cart));
-        updateCartUI();
-        document.getElementById('cartCountBadge').innerText = cart.reduce((sum, item) => sum + item.quantity, 0);
-    }
-
-    function saveWishlist() {
-        localStorage.setItem('fcu_wishlist', JSON.stringify(wishlist));
-        document.getElementById('wishlistBadge').innerText = wishlist.length;
-        document.getElementById('wishlistBadge').classList.toggle('hidden', wishlist.length === 0);
-    }
-
-    function addToCart(productId, quantity = 1) {
-        const product = products.find(p => p.id === productId);
-        const existing = cart.find(item => item.id === productId);
-        if (existing) existing.quantity += quantity;
-        else cart.push({ ...product, quantity });
-        saveCart();
-        showToast(`✨ ${product.name} added to cart`);
-    }
-
-    function toggleWishlist(productId) {
-        const index = wishlist.indexOf(productId);
-        if (index === -1) { wishlist.push(productId); showToast('❤️ Added to wishlist'); }
-        else { wishlist.splice(index, 1); showToast('Removed from wishlist'); }
-        saveWishlist();
-        renderProducts();
-        updateWishlistUI();
-    }
-
-    function getFilteredProducts() {
-        let filtered = [...products];
-        if (currentFilter !== 'all') filtered = filtered.filter(p => p.category === currentFilter);
-        if (currentSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
-        else if (currentSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
-        else if (currentSort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
-        return filtered;
-    }
-
-    function renderProducts() {
-        const filtered = getFilteredProducts();
-        const displayProducts = filtered.slice(0, displayCount);
-        const grid = document.getElementById('productsGrid');
-        
-        if (displayProducts.length === 0) {
-            grid.innerHTML = '<div class="col-span-full text-center py-20"><i class="fas fa-search text-4xl sm:text-5xl text-stone mb-4"></i><p class="text-stone">No pieces found.</p></div>';
-            return;
-        }
-        
-        grid.innerHTML = displayProducts.map(product => `
-            <div class="glass-card rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer group" data-id="${product.id}">
-                <div class="relative product-img-zone">
-                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    <div class="absolute top-2 sm:top-3 left-2 sm:left-3 bg-ebony/80 backdrop-blur-sm text-gold text-[10px] sm:text-xs px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">${product.badge}</div>
-                    <button class="wishlist-btn absolute top-2 sm:top-3 right-2 sm:right-3 bg-ebony/50 backdrop-blur-sm rounded-full w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center hover:bg-gold transition z-10" data-id="${product.id}">
-                        <i class="fas fa-heart text-sm sm:text-base ${wishlist.includes(product.id) ? 'text-gold' : 'text-cream'}"></i>
-                    </button>
-                    <div class="absolute inset-0 bg-ebony/70 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3">
-                        <button class="quick-view-btn px-3 sm:px-6 py-1.5 sm:py-2 bg-gold text-ebony rounded-full text-xs sm:text-sm font-semibold hover:bg-gold-light transition" data-id="${product.id}">Quick View</button>
-                        <button class="add-to-cart-btn px-3 sm:px-6 py-1.5 sm:py-2 border border-gold text-cream rounded-full text-xs sm:text-sm font-semibold hover:bg-gold hover:text-ebony transition" data-id="${product.id}">Add</button>
-                    </div>
-                </div>
-                <div class="p-3 sm:p-5">
-                    <p class="text-[10px] sm:text-xs text-gold tracking-wider">${product.brand}</p>
-                    <h3 class="font-semibold text-sm sm:text-lg mt-1 text-cream">${product.name}</h3>
-                    <div class="flex items-center gap-2 mt-1 sm:mt-2">
-                        <span class="text-base sm:text-2xl font-bold text-cream">$${product.price}</span>
-                        ${product.originalPrice > product.price ? `<span class="text-stone line-through text-xs sm:text-sm">$${product.originalPrice}</span>` : ''}
-                    </div>
-                </div>
-            </div>
-        `).join('');
-        
-        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => { e.stopPropagation(); addToCart(parseInt(btn.dataset.id)); });
-        });
-        document.querySelectorAll('.wishlist-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => { e.stopPropagation(); toggleWishlist(parseInt(btn.dataset.id)); });
-        });
-        document.querySelectorAll('.quick-view-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => { e.stopPropagation(); showToast(`🔍 ${products.find(p=>p.id==parseInt(btn.dataset.id))?.name} — View details in store`); });
-        });
-    }
-
-    function updateCartUI() {
-        const container = document.getElementById('cartItemsContainer');
-        if (cart.length === 0) {
-            container.innerHTML = '<div class="text-center py-12"><i class="fas fa-shopping-bag text-4xl sm:text-5xl text-stone mb-4"></i><p class="text-stone">Your cart is empty</p></div>';
-            document.getElementById('cartSubtotal').innerText = '$0.00';
-            document.getElementById('cartTotalPrice').innerText = '$0.00';
-            return;
-        }
-        let subtotal = 0;
-        container.innerHTML = cart.map(item => {
-            const total = item.price * item.quantity;
-            subtotal += total;
-            return `<div class="flex gap-3 sm:gap-4 border-b border-white/10 pb-3 sm:pb-4"><div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden"><img src="${item.image}" class="w-full h-full object-cover"></div><div class="flex-1"><h4 class="font-semibold text-sm sm:text-base text-cream">${item.name}</h4><p class="text-gold">$${item.price}</p><div class="flex items-center gap-2 sm:gap-3 mt-1 sm:mt-2"><button onclick="window.updateQuantity(${item.id}, -1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-white/20 text-cream">-</button><span class="text-cream">${item.quantity}</span><button onclick="window.updateQuantity(${item.id}, 1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 hover:bg-white/20 text-cream">+</button><button onclick="window.removeFromCart(${item.id})" class="ml-auto text-red-400"><i class="fas fa-trash-alt"></i></button></div></div><div class="font-bold text-cream">$${total}</div></div>`;
-        }).join('');
-        document.getElementById('cartSubtotal').innerText = `$${subtotal.toFixed(2)}`;
-        document.getElementById('cartTotalPrice').innerText = `$${subtotal.toFixed(2)}`;
-    }
-
-    function updateWishlistUI() {
-        const container = document.getElementById('wishlistContainer');
-        const wishlistProducts = products.filter(p => wishlist.includes(p.id));
-        if (wishlistProducts.length === 0) {
-            container.innerHTML = '<div class="text-center py-12"><i class="fas fa-heart text-4xl sm:text-5xl text-stone mb-4"></i><p class="text-stone">Your wishlist is empty</p></div>';
-            return;
-        }
-        container.innerHTML = wishlistProducts.map(p => `
-            <div class="flex gap-3 sm:gap-4 border-b border-white/10 pb-3 sm:pb-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden"><img src="${p.image}" class="w-full h-full object-cover"></div>
-                <div class="flex-1"><h4 class="font-semibold text-sm sm:text-base text-cream">${p.name}</h4><p class="text-gold">$${p.price}</p><button onclick="window.addToCart(${p.id})" class="text-xs sm:text-sm text-gold hover:underline mt-1">Add to Cart</button></div>
-                <button onclick="window.toggleWishlist(${p.id})" class="text-gold"><i class="fas fa-heart"></i></button>
-            </div>
-        `).join('');
-    }
-
-    window.updateQuantity = function(id, delta) {
-        const item = cart.find(i => i.id === id);
-        if (item) {
-            const newQty = item.quantity + delta;
-            if (newQty <= 0) cart = cart.filter(i => i.id !== id);
-            else item.quantity = newQty;
-            saveCart();
-        }
-    };
-    window.removeFromCart = function(id) { cart = cart.filter(i => i.id !== id); saveCart(); };
-    window.addToCart = addToCart;
-    window.toggleWishlist = toggleWishlist;
-
-    function initEventListeners() {
-        document.getElementById('cartIconBtn').onclick = () => { document.getElementById('cartSidebar').style.transform = 'translateX(0)'; updateCartUI(); };
-        document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartSidebar').style.transform = 'translateX(100%)';
-        document.getElementById('wishlistIcon').onclick = () => { document.getElementById('wishlistSidebar').style.transform = 'translateX(0)'; updateWishlistUI(); };
-        document.getElementById('closeWishlistBtn').onclick = () => document.getElementById('wishlistSidebar').style.transform = 'translateX(100%)';
-        document.getElementById('sortSelect').onchange = (e) => { currentSort = e.target.value; renderProducts(); };
-        document.getElementById('loadMoreBtn').onclick = () => { displayCount += 4; renderProducts(); };
-        document.getElementById('checkoutBtn').onclick = () => { if(cart.length) { showToast('🛍️ Order placed! Thank you for shopping with First Class Unique.'); cart = []; saveCart(); } else showToast('Cart is empty', true); };
-        document.getElementById('newsletterBtn').onclick = () => { const email = document.getElementById('newsletterEmail').value; if(email) { showToast('🎉 Welcome! Check your inbox for 15% off'); document.getElementById('newsletterEmail').value = ''; } else showToast('Please enter an email', true); };
-        document.getElementById('searchIcon').onclick = () => showToast('🔍 Search: Type to find bags, shoes, watches, and more!');
-        document.getElementById('mobileMenuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
-        
-        // Payment input formatting
-        document.getElementById('cardNumber').addEventListener('input', function() { formatCardNumber(this); });
-        document.getElementById('expiryDate').addEventListener('input', function() { formatExpiryDate(this); });
-        document.getElementById('cvv').addEventListener('input', function() { formatCVV(this); });
-        
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.onclick = () => {
-                document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('bg-gold', 'text-ebony'); b.classList.add('bg-white/5', 'text-cream'); });
-                btn.classList.remove('bg-white/5'); btn.classList.add('bg-gold', 'text-ebony');
-                currentFilter = btn.dataset.filter;
-                displayCount = 8;
-                renderProducts();
-            };
-        });
-        
-        document.querySelectorAll('.category-card').forEach(card => {
-            card.onclick = () => {
-                currentFilter = card.dataset.cat;
-                displayCount = 8;
-                renderProducts();
-                scrollToSection('products');
-            };
-        });
-        
-        document.getElementById('paymentModal').onclick = (e) => { if(e.target === document.getElementById('paymentModal')) closePaymentModal(); };
-        document.getElementById('loginRegisterModal').onclick = (e) => { if(e.target === document.getElementById('loginRegisterModal')) closeLoginModal(); };
-    }
-
-    function animateNumber(id, target) {
-        let el = document.getElementById(id), current = 0;
-        let interval = setInterval(() => { if (current < target) { current += Math.ceil(target/50); el.innerText = Math.min(current, target); } else clearInterval(interval); }, 30);
-    }
-
-    window.addEventListener('scroll', () => {
-        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
-        document.getElementById('progressBar').style.width = scrolled + '%';
+    // active nav link
+    const sections = ['hero','categories','products','newsletter'];
+    let active = 'hero';
+    sections.forEach(id=>{
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < 100) active = id;
     });
+    document.querySelectorAll('.nav-link').forEach((l,i)=>{
+        l.classList.toggle('active', (i===0&&active==='hero')||(i===1&&active==='categories')||(i===2&&active==='products'));
+    });
+});
 
-    setTimeout(() => { document.getElementById('loadingOverlay').style.opacity = '0'; setTimeout(() => document.getElementById('loadingOverlay').style.display = 'none', 800); }, 1200);
-    animateNumber('stat1', 500); animateNumber('stat2', 24); animateNumber('stat3', 15);
-    initEventListeners();
+// ============ MOBILE SEARCH ============
+function toggleMobileSearch() {
+    mobileSearchOpen = !mobileSearchOpen;
+    const bar = document.getElementById('mobileSearchBar');
+    if (mobileSearchOpen) {
+        bar.style.display = 'block';
+        setTimeout(()=>bar.style.transform='translateY(0)',10);
+        bar.querySelector('input').focus();
+    } else {
+        bar.style.transform='translateY(-100%)';
+        setTimeout(()=>bar.style.display='none',300);
+    }
+}
+
+// ============ DRAWER ============
+function toggleDrawer() {
+    drawerOpen = !drawerOpen;
+    document.getElementById('mobileDrawer').classList.toggle('open', drawerOpen);
+    document.getElementById('drawerOverlay').classList.toggle('open', drawerOpen);
+    document.getElementById('hamburger').classList.toggle('open', drawerOpen);
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+}
+function drawerNav(id) { scrollToSection(id); toggleDrawer(); }
+function showToastDrawer(msg) { showToast(msg); toggleDrawer(); }
+function drawerFilter(cat) { currentFilter=cat; displayCount=8; renderProducts(); updateFilterUI(); scrollToSection('products'); toggleDrawer(); }
+function drawerOpenAuth() { toggleDrawer(); openAuthModal(currentUser ? 'profile' : 'login'); }
+
+// ============ SEARCH ============
+function handleSearch(val) {
+    searchQuery = val.toLowerCase();
+    displayCount = 8;
     renderProducts();
-    updateCartUI();
-    updateWishlistUI();
-    document.getElementById('wishlistBadge').innerText = wishlist.length;
-    document.getElementById('wishlistBadge').classList.toggle('hidden', wishlist.length === 0);
+}
+
+// ============ FILTER & SORT ============
+function filterAndScroll(cat) {
+    currentFilter = cat; displayCount = 8;
+    renderProducts(); updateFilterUI();
+    scrollToSection('products');
+}
+function updateFilterUI() {
+    document.querySelectorAll('.filter-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.filter === currentFilter);
+    });
+}
+
+// ============ PRODUCTS ============
+function getFiltered() {
+    let list = [...products];
+    if (currentFilter !== 'all') list = list.filter(p=>p.category===currentFilter);
+    if (searchQuery) list = list.filter(p=>p.name.toLowerCase().includes(searchQuery)||p.brand.toLowerCase().includes(searchQuery)||p.category.includes(searchQuery));
+    if (currentSort==='price-asc') list.sort((a,b)=>a.price-b.price);
+    else if (currentSort==='price-desc') list.sort((a,b)=>b.price-a.price);
+    else if (currentSort==='rating') list.sort((a,b)=>b.rating-a.rating);
+    return list;
+}
+
+function renderProducts() {
+    const list = getFiltered();
+    const display = list.slice(0, displayCount);
+    const grid = document.getElementById('productsGrid');
+    document.getElementById('loadMoreBtn').style.display = list.length > displayCount ? 'inline-block' : 'none';
+
+    if (!display.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0">
+            <i class="fas fa-search" style="font-size:40px;color:var(--stone);display:block;margin-bottom:16px"></i>
+            <p style="color:var(--stone)">No pieces found for your search.</p>
+        </div>`;
+        return;
+    }
+
+    grid.innerHTML = display.map(p=>{
+        const inWish = wishlist.includes(p.id);
+        const disc = p.originalPrice > p.price ? Math.round((1 - p.price/p.originalPrice)*100) : 0;
+        const stars = '★'.repeat(Math.floor(p.rating)) + (p.rating%1>=0.5?'½':'');
+        return `
+        <div class="product-card" data-id="${p.id}">
+            <div class="product-img-wrap">
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                <div class="product-badge">${p.badge}${disc?` · −${disc}%`:''}</div>
+                <button class="wishlist-btn ${inWish?'active':''}" data-id="${p.id}" onclick="toggleWishlist(event,${p.id})">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <div class="product-overlay">
+                    <button class="overlay-btn" style="background:var(--gold);color:var(--ebony);border:none" data-id="${p.id}" onclick="quickView(event,${p.id})">Quick View</button>
+                    <button class="overlay-btn" style="background:none;border:1px solid var(--gold);color:var(--cream)" data-id="${p.id}" onclick="addToCart(event,${p.id})">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-brand">${p.brand}</div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-price-row">
+                    <span class="product-price">$${p.price.toLocaleString()}</span>
+                    ${p.originalPrice>p.price?`<span class="product-original">$${p.originalPrice.toLocaleString()}</span>`:''}
+                </div>
+                <div class="product-rating">
+                    <span class="rating-stars">${'★'.repeat(Math.floor(p.rating))}${ p.rating%1>=0.5?'☆':''}</span>
+                    <span class="rating-count">${p.rating} (${p.reviews})</span>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function quickView(e,id) {
+    e.stopPropagation();
+    const p = products.find(x=>x.id===id);
+    showToast(`👁 ${p.name} by ${p.brand} — $${p.price.toLocaleString()}`);
+}
+
+// ============ CART ============
+function saveCart() {
+    localStorage.setItem('fcu_cart', JSON.stringify(cart));
+    const total = cart.reduce((s,i)=>s+i.quantity,0);
+    document.getElementById('cartBadge').textContent = total;
+    document.getElementById('drawerCartCount').textContent = total;
+    updateCartSidebar();
+}
+function addToCart(e,id) {
+    e.stopPropagation();
+    const p = products.find(x=>x.id===id);
+    const ex = cart.find(i=>i.id===id);
+    if (ex) ex.quantity++;
+    else cart.push({...p, quantity:1});
+    saveCart();
+    showToast(`✨ ${p.name} added to cart`);
+    // Animate badge
+    const badge = document.getElementById('cartBadge');
+    badge.style.transform='scale(1.5)';
+    setTimeout(()=>badge.style.transform='scale(1)',200);
+}
+function removeFromCart(id) {
+    cart = cart.filter(i=>i.id!==id);
+    saveCart();
+}
+function updateQty(id, delta) {
+    const item = cart.find(i=>i.id===id);
+    if (!item) return;
+    item.quantity += delta;
+    if (item.quantity <= 0) cart = cart.filter(i=>i.id!==id);
+    saveCart();
+}
+function checkout() {
+    if (!cart.length) { showToast('Your cart is empty', true); return; }
+    showToast('🎉 Order placed! Thank you for shopping with First Class Unique!');
+    cart = [];
+    saveCart();
+    closeSidebars();
+}
+function updateCartSidebar() {
+    const body = document.getElementById('cartBody');
+    if (!cart.length) {
+        body.innerHTML = `<div style="text-align:center;padding:60px 0">
+            <i class="fas fa-shopping-bag" style="font-size:48px;color:var(--stone);display:block;margin-bottom:16px"></i>
+            <p style="color:var(--stone)">Your cart is empty</p>
+        </div>`;
+        document.getElementById('cartSubtotal').textContent='$0.00';
+        document.getElementById('cartTotal').textContent='$0.00';
+        return;
+    }
+    let subtotal=0;
+    body.innerHTML=cart.map(item=>{
+        subtotal+=item.price*item.quantity;
+        return `<div class="cart-item">
+            <div class="cart-item-img"><img src="${item.image}" alt="${item.name}"></div>
+            <div class="cart-item-info">
+                <div class="cart-item-brand">${item.brand}</div>
+                <div class="cart-item-name">${item.name}</div>
+                <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+                <div class="qty-row">
+                    <button class="qty-btn" onclick="updateQty(${item.id},-1)">−</button>
+                    <span class="qty-num">${item.quantity}</span>
+                    <button class="qty-btn" onclick="updateQty(${item.id},1)">+</button>
+                    <button class="cart-remove" onclick="removeFromCart(${item.id})"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            </div>
+            <div style="font-size:15px;font-weight:700;flex-shrink:0">$${(item.price*item.quantity).toLocaleString()}</div>
+        </div>`;
+    }).join('');
+    document.getElementById('cartSubtotal').textContent=`$${subtotal.toFixed(2)}`;
+    document.getElementById('cartTotal').textContent=`$${subtotal.toFixed(2)}`;
+}
+
+// ============ WISHLIST ============
+function saveWishlist() {
+    localStorage.setItem('fcu_wishlist', JSON.stringify(wishlist));
+    const badge = document.getElementById('wishlistBadge');
+    badge.textContent = wishlist.length;
+    badge.style.display = wishlist.length ? 'flex' : 'none';
+    updateWishlistSidebar();
+}
+function toggleWishlist(e,id) {
+    e.stopPropagation();
+    const idx = wishlist.indexOf(id);
+    if (idx===-1) { wishlist.push(id); showToast('❤️ Added to wishlist'); }
+    else { wishlist.splice(idx,1); showToast('Removed from wishlist'); }
+    saveWishlist();
+    renderProducts();
+}
+function updateWishlistSidebar() {
+    const body = document.getElementById('wishlistBody');
+    const list = products.filter(p=>wishlist.includes(p.id));
+    if (!list.length) {
+        body.innerHTML=`<div style="text-align:center;padding:60px 0">
+            <i class="fas fa-heart" style="font-size:48px;color:var(--stone);display:block;margin-bottom:16px"></i>
+            <p style="color:var(--stone)">Your wishlist is empty</p>
+        </div>`;
+        return;
+    }
+    body.innerHTML=list.map(p=>`
+        <div class="cart-item">
+            <div class="cart-item-img"><img src="${p.image}" alt="${p.name}"></div>
+            <div class="cart-item-info">
+                <div class="cart-item-brand">${p.brand}</div>
+                <div class="cart-item-name">${p.name}</div>
+                <div class="cart-item-price">$${p.price.toLocaleString()}</div>
+                <button style="font-size:11px;color:var(--gold);background:none;border:none;cursor:pointer;padding:4px 0;font-family:'DM Sans',sans-serif" onclick="addToCart(event,${p.id})">Add to Cart →</button>
+            </div>
+            <button class="cart-remove" onclick="toggleWishlist(event,${p.id})"><i class="fas fa-heart" style="color:var(--gold)"></i></button>
+        </div>`).join('');
+}
+
+// ============ SIDEBARS ============
+function openSidebar(type) {
+    closeSidebars();
+    document.getElementById(`${type}Sidebar`).classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (type==='cart') updateCartSidebar();
+    if (type==='wishlist') updateWishlistSidebar();
+}
+function closeSidebars() {
+    document.querySelectorAll('.sidebar').forEach(s=>s.classList.remove('open'));
+    document.getElementById('sidebarOverlay').classList.remove('open');
+    document.body.style.overflow='';
+}
+
+// ============ PAYMENT MODAL ============
+function openPayModal(method) {
+    document.getElementById('payMethodLabel').textContent=method;
+    document.getElementById('payModal').classList.add('open');
+    document.getElementById('cardNum').value='';
+    document.getElementById('cardExp').value='';
+    document.getElementById('cardCvv').value='';
+    document.getElementById('cardName').value='';
+}
+function fmtCard(inp) {
+    let v=inp.value.replace(/\D/g,'').slice(0,16);
+    inp.value=v.replace(/(.{4})/g,'$1 ').trim();
+}
+function fmtExpiry(inp) {
+    let v=inp.value.replace(/\D/g,'').slice(0,4);
+    if(v.length>=3) inp.value=v.slice(0,2)+' / '+v.slice(2);
+    else inp.value=v;
+}
+function processPayment() {
+    const n=document.getElementById('cardNum').value.replace(/\s/g,'');
+    const e=document.getElementById('cardExp').value;
+    const c=document.getElementById('cardCvv').value;
+    const h=document.getElementById('cardName').value.trim();
+    if(n.length<16){showToast('Please enter a valid 16-digit card number',true);return;}
+    if(e.length<5){showToast('Please enter a valid expiry date',true);return;}
+    if(c.length<3){showToast('Please enter a valid security code',true);return;}
+    if(!h){showToast('Please enter the cardholder name',true);return;}
+    showToast('💳 Payment processed successfully! Thank you for shopping with First Class Unique!');
+    closeModal('payModal');
+}
+
+// ============ AUTH MODAL ============
+function openAuthModal(mode) {
+    if (currentUser && mode!=='register') {
+        showToast(`Welcome back, ${currentUser.name}! 👑`);
+        return;
+    }
+    document.getElementById('authModal').classList.add('open');
+    switchTab(mode==='register'?'register':'login');
+}
+function switchTab(tab) {
+    ['login','register'].forEach(t=>{
+        document.getElementById(t+'Tab').classList.toggle('active',t===tab);
+        document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+            b.classList.toggle('active',(i===0&&tab==='login')||(i===1&&tab==='register'));
+        });
+    });
+    document.getElementById('authTitle').textContent = tab==='login'?'Welcome Back':'Create Account';
+}
+function login() {
+    const email=document.getElementById('loginEmail').value.trim();
+    const pass=document.getElementById('loginPass').value;
+    const user=users.find(u=>u.email===email&&u.password===pass);
+    if(!user){showToast('Invalid email or password',true);return;}
+    currentUser=user;
+    localStorage.setItem('fcu_currentUser',JSON.stringify(currentUser));
     updateUserUI();
+    closeModal('authModal');
+    showToast(`Welcome back, ${user.name}! 👑`);
+}
+function register() {
+    const name=document.getElementById('regName').value.trim();
+    const email=document.getElementById('regEmail').value.trim();
+    const pass=document.getElementById('regPass').value;
+    if(!name||!email||!pass){showToast('Please fill all fields',true);return;}
+    if(users.find(u=>u.email===email)){showToast('Email already registered',true);return;}
+    const user={name,email,password:pass};
+    users.push(user);
+    localStorage.setItem('fcu_users',JSON.stringify(users));
+    currentUser=user;
+    localStorage.setItem('fcu_currentUser',JSON.stringify(currentUser));
+    updateUserUI();
+    closeModal('authModal');
+    showToast(`Welcome to First Class Unique, ${name}! 🎉`);
+}
+function logout() {
+    currentUser=null;
+    localStorage.removeItem('fcu_currentUser');
+    updateUserUI();
+    showToast('Logged out successfully');
+}
+function updateUserUI() {
+    const loggedIn = !!currentUser;
+    document.getElementById('userIcon').className = loggedIn ? 'fas fa-user-check' : 'fas fa-user';
+    document.getElementById('loginDropBtn').style.display = loggedIn ? 'none' : 'flex';
+    document.getElementById('logoutDropBtn').style.display = loggedIn ? 'flex' : 'none';
+    document.getElementById('dropdownHeader').innerHTML = loggedIn
+        ? `<div style="font-size:13px;font-weight:600;color:var(--gold)">${currentUser.name}</div><div style="font-size:10px;color:var(--stone);margin-top:2px">First Class Member</div>`
+        : `<div style="font-size:12px;color:var(--stone)">Not logged in</div><div style="font-size:10px;color:var(--gold);margin-top:2px">Join First Class Circle</div>`;
+    document.getElementById('drawerAuthLabel').textContent = loggedIn ? currentUser.name : 'Login / Register';
+    document.getElementById('drawerUserIcon').className = loggedIn ? 'fas fa-user-check' : 'fas fa-user';
+}
+
+// ============ MODALS ============
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ============ USER DROPDOWN ============
+let dropOpen = false;
+function toggleUserDropdown() {
+    dropOpen = !dropOpen;
+    document.getElementById('userWrap').classList.toggle('open', dropOpen);
+}
+document.addEventListener('click', e=>{
+    if (!document.getElementById('userWrap').contains(e.target)) {
+        dropOpen = false;
+        document.getElementById('userWrap').classList.remove('open');
+    }
+});
+
+// ============ FILTER CHIPS ============
+document.getElementById('filterChips').addEventListener('click', e=>{
+    const chip = e.target.closest('.filter-chip');
+    if (!chip) return;
+    currentFilter = chip.dataset.filter;
+    displayCount = 8;
+    updateFilterUI();
+    renderProducts();
+});
+
+// ============ RESPONSIVE NAV ============
+function updateNav() {
+    const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+    if (window.innerWidth <= 1024) mobileSearchBtn.style.display='flex';
+    else { mobileSearchBtn.style.display='none'; if(mobileSearchOpen) toggleMobileSearch(); }
+}
+window.addEventListener('resize', updateNav);
+updateNav();
+
+// ============ ANIMATE NUMBERS ============
+function animNum(id, target, suffix='') {
+    const el=document.getElementById(id);
+    let n=0; const step=Math.ceil(target/50);
+    const t=setInterval(()=>{
+        n=Math.min(n+step,target);
+        el.textContent=n+suffix;
+        if(n>=target)clearInterval(t);
+    },30);
+}
+
+// ============ NEWSLETTER ============
+document.getElementById('newsletterBtn').onclick=()=>{
+    const e=document.getElementById('newsletterEmail').value;
+    if(!e||!e.includes('@')){showToast('Please enter a valid email',true);return;}
+    showToast('🎉 Welcome to the Circle! Check your inbox for 15% off.');
+    document.getElementById('newsletterEmail').value='';
+};
+
+// ============ LOAD MORE ============
+document.getElementById('loadMoreBtn').onclick=()=>{displayCount+=4;renderProducts();};
+
+// ============ LOADING ============
+setTimeout(()=>{
+    const overlay=document.getElementById('loadingOverlay');
+    overlay.style.opacity='0';
+    setTimeout(()=>overlay.style.display='none',800);
+    // Animate hero stats after load
+    animNum('stat1',500,'+');
+    animNum('stat2',24,'/7');
+    animNum('stat3',15,'+');
+},1400);
+
+// ============ INIT ============
+renderProducts();
+saveCart();
+saveWishlist();
+updateUserUI();
 </script>
 </body>
 </html>
